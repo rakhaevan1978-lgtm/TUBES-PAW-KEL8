@@ -11,7 +11,7 @@
       <p class="text-sm text-white/65 mt-1">Kelola akun Owner dan Desainer beserta spesialisasi gaya desain dan status keaktifan.</p>
     </div>
     <a href="{{ route('users.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-500/20 self-start">
-      + Tambah Pengguna
+      + Tambah Desainer
     </a>
   </div>
 

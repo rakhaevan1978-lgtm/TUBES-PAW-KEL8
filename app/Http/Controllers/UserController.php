@@ -42,18 +42,18 @@ class UserController extends Controller
         $users = $query->get();
 
         // Pemantauan jumlah order per desainer (otomatis aktif saat tabel orders dari Peran 2/3 sudah ada)
-        $hasOrdersTable = Schema::hasTable('orders') && Schema::hasColumn('orders', 'designer_id');
+        $hasOrdersTable = Schema::hasTable('orders') && Schema::hasColumn('orders', 'desainer_id');
         $orderCounts = collect();
 
         if ($hasOrdersTable) {
             $orderCounts = DB::table('orders')
-                ->selectRaw("designer_id,
+                ->selectRaw("desainer_id,
                     SUM(CASE WHEN status IN ('antrian', 'dikerjakan', 'revisi') THEN 1 ELSE 0 END) as active_count,
                     SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END) as done_count")
-                ->whereNotNull('designer_id')
-                ->groupBy('designer_id')
+                ->whereNotNull('desainer_id')
+                ->groupBy('desainer_id')
                 ->get()
-                ->keyBy('designer_id');
+                ->keyBy('desainer_id');
         }
 
         $users->each(function (User $u) use ($orderCounts) {
@@ -85,7 +85,6 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
-            'role' => ['required', Rule::in([User::ROLE_OWNER, User::ROLE_DESAINER])],
             'style_specializations' => ['nullable', 'array'],
             'style_specializations.*' => ['string', 'max:60'],
             'is_active' => ['nullable', 'boolean'],
@@ -96,7 +95,6 @@ class UserController extends Controller
             'email.unique' => 'Email tersebut sudah digunakan oleh pengguna lain.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 6 karakter.',
-            'role.required' => 'Role pengguna wajib dipilih.',
         ]);
 
         User::create([
@@ -126,7 +124,6 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:6'],
-            'role' => ['required', Rule::in([User::ROLE_OWNER, User::ROLE_DESAINER])],
             'style_specializations' => ['nullable', 'array'],
             'style_specializations.*' => ['string', 'max:60'],
             'is_active' => ['nullable', 'boolean'],
@@ -145,7 +142,6 @@ class UserController extends Controller
         $data = [
             'name' => $validated['name'],
             'email' => $validated['email'],
-            'role' => $validated['role'],
             'style_specializations' => array_values($validated['style_specializations'] ?? []),
             'is_active' => $request->boolean('is_active'),
         ];

@@ -20,11 +20,13 @@
   </div>
 
   <div>
-    <label for="role" class="block text-xs font-medium text-white/80 mb-1.5">Role</label>
-    <select id="role" name="role" class="w-full rounded-xl bg-[#0a1328] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400">
-      <option value="desainer" @selected(old('role', $user->role ?? 'desainer') === 'desainer')>Desainer</option>
-      <option value="owner" @selected(old('role', $user->role ?? '') === 'owner')>Owner</option>
-    </select>
+    <label class="block text-xs font-medium text-white/80 mb-1.5">Role</label>
+    @php
+      $fixedRole = isset($user) ? $user->role : 'desainer';
+    @endphp
+    <input type="hidden" name="role" value="{{ $fixedRole }}" />
+    <input type="text" value="{{ ucfirst($fixedRole) }}" readonly
+      class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white/70 cursor-not-allowed" />
   </div>
 
   <div>
