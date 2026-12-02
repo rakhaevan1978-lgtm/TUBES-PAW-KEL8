@@ -1,52 +1,49 @@
 <?php
 
 namespace Database\Seeders;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+use App\Models\Service;
 use Illuminate\Database\Seeder;
 
 class ServiceSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
- public function run(): void
-{
-    DB::table('services')->insert([
-        [
-            'nama_layanan' => 'Desain Logo',
-            'deskripsi' => 'Pembuatan desain logo untuk brand',
-            'harga_standar' => 500000,
-            'satuan' => 'Proyek',
-            'estimasi_hari' => 5,
-            'gambar' => null,
-            'status' => 'aktif',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ],
-        [
-            'nama_layanan' => 'Desain Poster',
-            'deskripsi' => 'Pembuatan desain poster promosi',
-            'harga_standar' => 250000,
-            'satuan' => 'Desain',
-            'estimasi_hari' => 3,
-            'gambar' => null,
-            'status' => 'aktif',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ],
-        [
-            'nama_layanan' => 'Desain Banner',
-            'deskripsi' => 'Pembuatan desain banner digital',
-            'harga_standar' => 300000,
-            'satuan' => 'Desain',
-            'estimasi_hari' => 3,
-            'gambar' => null,
-            'status' => 'aktif',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ],
-    ]);
-}
-    }
+    public function run(): void
+    {
+        $services = [
+            [
+                'nama_layanan' => 'Desain Logo',
+                'deskripsi' => 'Pembuatan desain logo untuk brand',
+                'harga_standar' => 150000,
+                'satuan' => 'desain',
+                'estimasi_hari' => 5,
+                'gambar' => null,
+                'status' => 'aktif',
+            ],
+            [
+                'nama_layanan' => 'Desain Poster',
+                'deskripsi' => 'Pembuatan desain poster promosi',
+                'harga_standar' => 100000,
+                'satuan' => 'desain',
+                'estimasi_hari' => 3,
+                'gambar' => null,
+                'status' => 'aktif',
+            ],
+            [
+                'nama_layanan' => 'Desain Banner',
+                'deskripsi' => 'Pembuatan desain banner',
+                'harga_standar' => 120000,
+                'satuan' => 'desain',
+                'estimasi_hari' => 3,
+                'gambar' => null,
+                'status' => 'aktif',
+            ],
+        ];
 
+        foreach ($services as $service) {
+            Service::updateOrCreate(
+                ['nama_layanan' => $service['nama_layanan']],
+                $service
+            );
+        }
+    }
+}
