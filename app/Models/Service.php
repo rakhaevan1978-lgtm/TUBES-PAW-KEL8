@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
@@ -14,5 +15,10 @@ class Service extends Model
     'estimasi_hari',
     'gambar',
     'status',
-];
+  ];
+
+  public function orders(): HasMany
+  {
+      return $this->hasMany(Order::class, 'layanan_id');
+  }
 }
