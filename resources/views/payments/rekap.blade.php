@@ -14,7 +14,12 @@
       <p class="text-sm text-white/65 mt-1">Rekap pembayaran masuk, piutang pengecualian, dan jumlah order per desainer.</p>
     </div>
     <form method="GET" action="{{ route('payments.rekap') }}" class="flex gap-2 self-start">
-      <input type="month" name="bulan" value="{{ $bulan }}" class="rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
+      <select name="bulan" class="rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
+        @for ($i = 0; $i < 12; $i++)
+          @php $m = now()->startOfMonth()->subMonths($i); @endphp
+          <option value="{{ $m->format('Y-m') }}" @selected($bulan === $m->format('Y-m'))>{{ $m->locale('id')->translatedFormat('F Y') }}</option>
+        @endfor
+      </select>
       <button type="submit" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition">Terapkan</button>
     </form>
   </div>
