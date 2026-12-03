@@ -34,8 +34,7 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
     Route::get('/owner/penugasan', fn () => view('assignments.index'))->name('assignments.index');
 
     // Peran 4 (Mangaraja): Pembayaran & Perhitungan
-    Route::get('/owner/pembayaran', fn () => view('payments.index'))->name('payments.index');
-
+    
     // Peran 5 (Toha): Revisi Klien (Wadah Owner)
     Route::get('/owner/revisi', fn () => view('revisions.owner'))->name('owner.revisions');
 
@@ -56,3 +55,4 @@ Route::middleware(['auth', 'role:desainer'])->group(function () {
     // Peran 5 (Toha): Revisi Klien (Wadah)
     Route::get('/desainer/revisi', fn () => view('desainer.revisions'))->name('desainer.revisions');
 });
+require __DIR__.'/payments.php';
