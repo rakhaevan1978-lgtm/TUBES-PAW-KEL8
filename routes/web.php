@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DesainerTaskController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,7 +33,9 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
     Route::get('/owner/orders', fn () => view('orders.index'))->name('orders.index');
 
     // Peran 3 (Rasya): Status, Tahap & Penugasan
-    Route::get('/owner/penugasan', fn () => view('assignments.index'))->name('assignments.index');
+    Route::get('/owner/penugasan', [AssignmentController::class, 'index'])->name('assignments.index');
+    Route::patch('/owner/penugasan/{order}/assign', [AssignmentController::class, 'assign'])->name('assignments.assign');
+    Route::patch('/owner/penugasan/{order}/status', [AssignmentController::class, 'updateStatus'])->name('assignments.status');
 
     // Peran 4 (Mangaraja): Pembayaran & Perhitungan
     
@@ -49,8 +53,9 @@ Route::middleware(['auth', 'role:desainer'])->group(function () {
     // Peran 6 (Farrel): Dashboard Desainer (Wadah)
     Route::get('/desainer/dashboard', fn () => view('dashboard.desainer'))->name('dashboard.desainer');
 
-    // Peran 3 (Rasya): Tugas Saya (Wadah)
-    Route::get('/desainer/tugas', fn () => view('desainer.tasks'))->name('desainer.tasks');
+    // Peran 3 (Rasya): Tugas Saya
+    Route::get('/desainer/tugas', [DesainerTaskController::class, 'index'])->name('desainer.tasks');
+    Route::patch('/desainer/tugas/{order}/progres', [DesainerTaskController::class, 'updateProgress'])->name('desainer.tasks.progress');
 
     // Peran 5 (Toha): Revisi Klien (Wadah)
     Route::get('/desainer/revisi', fn () => view('desainer.revisions'))->name('desainer.revisions');
