@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             ClientSeeder::class,
             ServiceSeeder::class,
             OrderSeeder::class,
+            RevisiSeeder::class,
         ]);
     }
 }
