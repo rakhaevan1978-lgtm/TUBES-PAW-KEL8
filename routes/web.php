@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PublicTrackController;
+use App\Http\Controllers\RevisiController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,7 +11,9 @@ Route::get('/', fn () => view('home'))->name('home');
 
 // Halaman Publik Klien (Tanpa Login) — Wadah Peran 2 (Raditya) & Peran 5 (Toha)
 Route::get('/order', fn () => view('public.order'))->name('public.order');
-Route::get('/track', fn () => view('public.track'))->name('public.track');
+Route::get('/track', [PublicTrackController::class, 'index'])->name('public.track');
+Route::post('/track', [PublicTrackController::class, 'search'])->name('public.track.search');
+Route::post('/track/{kode_order}/revisi', [PublicTrackController::class, 'storeRevisi'])->name('public.track.revisi');
 
 // Autentikasi (Peran 1 - Evan: KF-01)
 Route::middleware('guest')->group(function () {
@@ -36,7 +40,8 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
     // Peran 4 (Mangaraja): Pembayaran & Perhitungan
     
     // Peran 5 (Toha): Revisi Klien (Wadah Owner)
-    Route::get('/owner/revisi', fn () => view('revisions.owner'))->name('owner.revisions');
+    Route::get('/owner/revisi', [RevisiController::class, 'ownerIndex'])->name('owner.revisions');
+    Route::patch('/owner/revisi/{revisi}', [RevisiController::class, 'ownerUpdate'])->name('owner.revisions.update');
 
     // Peran 1 (Evan): CRUD Pengguna & Desainer
     Route::resource('users', UserController::class)->except(['show']);
@@ -53,6 +58,7 @@ Route::middleware(['auth', 'role:desainer'])->group(function () {
     Route::get('/desainer/tugas', fn () => view('desainer.tasks'))->name('desainer.tasks');
 
     // Peran 5 (Toha): Revisi Klien (Wadah)
-    Route::get('/desainer/revisi', fn () => view('desainer.revisions'))->name('desainer.revisions');
+    Route::get('/desainer/revisi', [RevisiController::class, 'desainerIndex'])->name('desainer.revisions');
+    Route::patch('/desainer/revisi/{revisi}/baca', [RevisiController::class, 'markAsRead'])->name('desainer.revisions.read');
 });
 require __DIR__.'/payments.php';
