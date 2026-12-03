@@ -63,7 +63,13 @@
       @endforeach
     </select>
     <div class="flex gap-2">
-      <input type="month" name="bulan" value="{{ request('bulan') }}" class="flex-1 {{ $sel }}">
+      <select name="bulan" class="flex-1 {{ $sel }}">
+        <option value="">Semua Bulan</option>
+        @for ($i = 0; $i < 12; $i++)
+          @php $m = now()->startOfMonth()->subMonths($i); @endphp
+          <option value="{{ $m->format('Y-m') }}" @selected(request('bulan') === $m->format('Y-m'))>{{ $m->locale('id')->translatedFormat('F Y') }}</option>
+        @endfor
+      </select>
       <button type="submit" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition">Filter</button>
     </div>
   </form>
