@@ -31,7 +31,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Area Khusus Owner (KF-02)
 Route::middleware(['auth', 'role:owner'])->group(function () {
     // Peran 6 (Farrel): Dashboard & Laporan Bulanan
-    Route::get('/owner/laporan', fn () => view('reports.index'))->name('reports.index');
 
     // Peran 2 (Raditya): Data Master & Order
     Route::get('/owner/orders', fn () => view('orders.index'))->name('orders.index');

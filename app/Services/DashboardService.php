@@ -341,4 +341,115 @@ class DashboardService
 
         return [true, $daftar, $total];
     }
+
+    /**
+     * Mengambil data Laporan Bulanan operasional (khusus Owner).
+     */
+    public function getLaporanBulananData(int $bulan, int $tahun): array
+    {
+        $bulan = max(1, min(12, $bulan));
+        $tahun = max(2020, min(2099, $tahun));
+
+        $awalBulan = Carbon::create($tahun, $bulan, 1, 0, 0, 0, self::TIMEZONE)->startOfMonth();
+        $akhirBulan = $awalBulan->copy()->endOfMonth();
+        $awalBulanDate = $awalBulan->toDateString();
+        $akhirBulanDate = $akhirBulan->toDateString();
+
+        // 1. Ringkasan operasional bulanan
+        $jumlahOrder = Order::whereBetween('created_at', [$awalBulan, $akhirBulan])->count();
+
+        $orderSelesai = Order::where('status', Order::STATUS_SELESAI)
+            ->whereNotNull('selesai_pada')
+            ->whereBetween('selesai_pada', [$awalBulan, $akhirBulan])
+            ->count();
+
+        $pembayaranMasuk = 0.0;
+        if (Schema::hasTable('pembayaran')) {
+            $pembayaranMasuk = (float) Pembayaran::where('status', 'lunas')
+                ->whereBetween('tanggal_bayar', [$awalBulanDate, $akhirBulanDate])
+                ->sum('nominal_diterima');
+        }
+
+        // 2. Tabel order per layanan (berdasarkan orders.created_at di bulan terpilih)
+        $orderPerLayanan = DB::table('services')
+            ->leftJoin('orders', function ($join) use ($awalBulan, $akhirBulan) {
+                $join->on('services.id', '=', 'orders.layanan_id')
+                    ->whereBetween('orders.created_at', [$awalBulan, $akhirBulan]);
+            })
+            ->selectRaw('
+                services.id,
+                services.nama_layanan,
+                services.status,
+                COUNT(orders.id) as jumlah_order,
+                COALESCE(SUM(orders.harga_final), 0) as total_harga_final
+            ')
+            ->groupBy('services.id', 'services.nama_layanan', 'services.status')
+            ->havingRaw("COUNT(orders.id) > 0 OR services.status = 'aktif'")
+            ->orderByDesc('jumlah_order')
+            ->orderBy('services.nama_layanan')
+            ->get();
+
+        // 3. Tabel order per desainer (jumlah order masuk & selesai di bulan terpilih)
+        $desainers = User::desainers()
+            ->orderBy('name')
+            ->get(['id', 'name', 'is_active']);
+
+        $orderMasukPerDesainer = Order::whereNotNull('desainer_id')
+            ->whereBetween('created_at', [$awalBulan, $akhirBulan])
+            ->selectRaw('desainer_id, COUNT(*) as jumlah_order')
+            ->groupBy('desainer_id')
+            ->pluck('jumlah_order', 'desainer_id');
+
+        $orderSelesaiPerDesainer = Order::whereNotNull('desainer_id')
+            ->where('status', Order::STATUS_SELESAI)
+            ->whereNotNull('selesai_pada')
+            ->whereBetween('selesai_pada', [$awalBulan, $akhirBulan])
+            ->selectRaw('desainer_id, COUNT(*) as jumlah_selesai')
+            ->groupBy('desainer_id')
+            ->pluck('jumlah_selesai', 'desainer_id');
+
+        $orderPerDesainer = $desainers->map(function (User $desainer) use ($orderMasukPerDesainer, $orderSelesaiPerDesainer) {
+            return (object) [
+                'id' => $desainer->id,
+                'name' => $desainer->name,
+                'is_active' => $desainer->is_active,
+                'jumlah_order' => (int) ($orderMasukPerDesainer[$desainer->id] ?? 0),
+                'jumlah_selesai' => (int) ($orderSelesaiPerDesainer[$desainer->id] ?? 0),
+            ];
+        })->sortByDesc('jumlah_order')->values();
+
+        return [
+            'bulan' => $bulan,
+            'tahun' => $tahun,
+            'periodeLabel' => $awalBulan->copy()->locale('id')->translatedFormat('F Y'),
+            'awalBulan' => $awalBulan,
+            'jumlahOrder' => $jumlahOrder,
+            'orderSelesai' => $orderSelesai,
+            'pembayaranMasuk' => $pembayaranMasuk,
+            'orderPerLayanan' => $orderPerLayanan,
+            'totalOrderLayanan' => (int) $orderPerLayanan->sum('jumlah_order'),
+            'totalHargaFinalLayanan' => (float) $orderPerLayanan->sum('total_harga_final'),
+            'orderPerDesainer' => $orderPerDesainer,
+            'totalOrderDesainer' => (int) $orderPerDesainer->sum('jumlah_order'),
+            'totalSelesaiDesainer' => (int) $orderPerDesainer->sum('jumlah_selesai'),
+            'daftarTahun' => $this->getDaftarTahunLaporan(),
+        ];
+    }
+
+    /**
+     * Menghasilkan daftar tahun yang tersedia untuk filter laporan.
+     */
+    private function getDaftarTahunLaporan(): array
+    {
+        $tahunSekarang = (int) Carbon::now(self::TIMEZONE)->year;
+        $minOrderYear = Order::min(DB::raw('YEAR(created_at)'));
+        $tahunAwal = $minOrderYear ? min((int) $minOrderYear, $tahunSekarang) : $tahunSekarang;
+
+        $daftar = [];
+        for ($t = $tahunSekarang; $t >= $tahunAwal; $t--) {
+            $daftar[] = $t;
+        }
+
+        return $daftar;
+    }
 }
