@@ -56,8 +56,7 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
 // Area Khusus Desainer (KF-02)
 Route::middleware(['auth', 'role:desainer'])->group(function () {
     // Peran 6 (Farrel): Dashboard Desainer (Wadah)
-    Route::get('/desainer/dashboard', fn () => view('dashboard.desainer'))->name('dashboard.desainer');
-
+    
     // Peran 3 (Rasya): Tugas Saya
     Route::get('/desainer/tugas', [DesainerTaskController::class, 'index'])->name('desainer.tasks');
     Route::patch('/desainer/tugas/{order}/progres', [DesainerTaskController::class, 'updateProgress'])->name('desainer.tasks.progress');

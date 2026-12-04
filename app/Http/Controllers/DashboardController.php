@@ -20,4 +20,14 @@ class DashboardController extends Controller
 
         return view('dashboard.owner', $data);
     }
+
+    /**
+     * Menampilkan halaman Dashboard Desainer (KF-14).
+     */
+    public function desainer(): View
+    {
+        $data = $this->dashboardService->getDesainerDashboardData((int) auth()->id());
+
+        return view('dashboard.desainer', $data);
+    }
 }

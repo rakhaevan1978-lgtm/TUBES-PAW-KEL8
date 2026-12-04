@@ -127,6 +127,145 @@ class DashboardService
     }
 
     /**
+     * Mengambil data Dashboard Desainer untuk user yang sedang login.
+     * Semua query difilter berdasarkan desainer_id dan TIDAK mengambil kolom harga maupun data pembayaran.
+     */
+    public function getDesainerDashboardData(int $desainerId): array
+    {
+        $hariIni = Carbon::today(self::TIMEZONE);
+        $awalBulan = $hariIni->copy()->startOfMonth();
+        $akhirBulan = $hariIni->copy()->endOfMonth();
+
+        // 1. Kartu KPI: Tugas aktif (dikerjakan + revisi) & selesai bulan ini
+        $tugasAktifCount = Order::where('desainer_id', $desainerId)
+            ->whereIn('status', self::STATUS_AKTIF_DESAINER)
+            ->count();
+
+        $dikerjakanCount = Order::where('desainer_id', $desainerId)
+            ->where('status', Order::STATUS_DIKERJAKAN)
+            ->count();
+
+        $revisiOrderCount = Order::where('desainer_id', $desainerId)
+            ->where('status', Order::STATUS_REVISI)
+            ->count();
+
+        $selesaiBulanIniCount = Order::where('desainer_id', $desainerId)
+            ->where('status', Order::STATUS_SELESAI)
+            ->whereNotNull('selesai_pada')
+            ->whereBetween('selesai_pada', [$awalBulan, $akhirBulan])
+            ->count();
+
+        // 2. Deadline terdekat dari tugas aktif
+        $minDeadlineRaw = Order::where('desainer_id', $desainerId)
+            ->whereIn('status', self::STATUS_AKTIF_DESAINER)
+            ->min('deadline');
+
+        $deadlineTerdekat = $minDeadlineRaw ? Carbon::parse($minDeadlineRaw)->startOfDay() : null;
+        $selisihDeadlineTerdekat = $deadlineTerdekat ? (int) $hariIni->diffInDays($deadlineTerdekat, false) : null;
+
+        // 3. Progres per tahap (sketsa, finishing, final_file) untuk tugas aktif
+        $tahapCountsRaw = Order::where('desainer_id', $desainerId)
+            ->whereIn('status', self::STATUS_AKTIF_DESAINER)
+            ->selectRaw('tahap, COUNT(*) as total')
+            ->groupBy('tahap')
+            ->pluck('total', 'tahap');
+
+        $progresPerTahap = [
+            Order::TAHAP_SKETSA => (int) ($tahapCountsRaw[Order::TAHAP_SKETSA] ?? 0),
+            Order::TAHAP_FINISHING => (int) ($tahapCountsRaw[Order::TAHAP_FINISHING] ?? 0),
+            Order::TAHAP_FINAL_FILE => (int) ($tahapCountsRaw[Order::TAHAP_FINAL_FILE] ?? 0),
+        ];
+
+        // 4. Daftar 3 tugas aktif dengan deadline paling dekat (tanpa kolom harga)
+        $daftarDeadlineTerdekat = Order::query()
+            ->select([
+                'id',
+                'kode_order',
+                'klien_id',
+                'layanan_id',
+                'desainer_id',
+                'judul',
+                'deadline',
+                'status',
+                'tahap',
+            ])
+            ->with([
+                'klien:id,nama',
+                'layanan:id,nama_layanan',
+            ])
+            ->where('desainer_id', $desainerId)
+            ->whereIn('status', self::STATUS_AKTIF_DESAINER)
+            ->orderBy('deadline')
+            ->orderBy('id')
+            ->limit(3)
+            ->get()
+            ->map(function (Order $order) use ($hariIni) {
+                $deadline = $order->deadline ? Carbon::parse($order->deadline)->startOfDay() : null;
+                $selisihHari = $deadline ? (int) $hariIni->diffInDays($deadline, false) : null;
+
+                $order->is_terlambat = $selisihHari !== null && $selisihHari < 0;
+                $order->selisih_hari = $selisihHari;
+
+                return $order;
+            });
+
+        // 5. Revisi masuk (dibaca_pada kosong, semua keputusan dengan label) & 3 revisi terbaru
+        [$hasRevisiTable, $revisiBelumDibacaCount, $revisiTerbaru] = $this->getRevisiUntukDesainer($desainerId);
+
+        return [
+            'hariIni' => $hariIni,
+            'tugasAktifCount' => $tugasAktifCount,
+            'dikerjakanCount' => $dikerjakanCount,
+            'revisiOrderCount' => $revisiOrderCount,
+            'selesaiBulanIniCount' => $selesaiBulanIniCount,
+            'deadlineTerdekat' => $deadlineTerdekat,
+            'selisihDeadlineTerdekat' => $selisihDeadlineTerdekat,
+            'progresPerTahap' => $progresPerTahap,
+            'daftarDeadlineTerdekat' => $daftarDeadlineTerdekat,
+            'hasRevisiTable' => $hasRevisiTable,
+            'revisiBelumDibacaCount' => $revisiBelumDibacaCount,
+            'revisiTerbaru' => $revisiTerbaru,
+        ];
+    }
+
+    /**
+     * Mengambil jumlah revisi belum dibaca dan 3 revisi terbaru milik desainer tertentu.
+     */
+    private function getRevisiUntukDesainer(int $desainerId): array
+    {
+        if (! Schema::hasTable('revisi')) {
+            return [false, 0, collect()];
+        }
+
+        $belumDibacaCount = DB::table('revisi')
+            ->join('orders', 'revisi.order_id', '=', 'orders.id')
+            ->where('orders.desainer_id', $desainerId)
+            ->whereNull('revisi.dibaca_pada')
+            ->count();
+
+        $revisiTerbaru = DB::table('revisi')
+            ->join('orders', 'revisi.order_id', '=', 'orders.id')
+            ->select(
+                'revisi.id',
+                'revisi.order_id',
+                'revisi.isi_revisi',
+                'revisi.tahap_saat_ini',
+                'revisi.keputusan',
+                'revisi.dibaca_pada',
+                'revisi.created_at',
+                'orders.kode_order',
+                'orders.judul'
+            )
+            ->where('orders.desainer_id', $desainerId)
+            ->orderByRaw('CASE WHEN revisi.dibaca_pada IS NULL THEN 0 ELSE 1 END')
+            ->orderByDesc('revisi.created_at')
+            ->limit(3)
+            ->get();
+
+        return [true, $belumDibacaCount, $revisiTerbaru];
+    }
+
+    /**
      * Menghitung beban kerja tiap desainer yang berstatus aktif.
      * Aktif = dikerjakan + revisi (antrian tidak dihitung karena belum ditugaskan).
      */
