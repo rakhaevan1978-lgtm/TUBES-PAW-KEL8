@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
 class Order extends Model
@@ -233,6 +234,11 @@ class Order extends Model
         return $this->deadline !== null
             && $this->status !== self::STATUS_SELESAI
             && $this->deadline->isPast();
+    }
+
+    public function revisi(): HasMany
+    {
+        return $this->hasMany(Revisi::class, 'order_id');
     }
 
     public static function generateKodeOrder(): string
