@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Utama Publik (Hero + Portofolio + About Us + Testimoni)
@@ -56,3 +57,9 @@ Route::middleware(['auth', 'role:desainer'])->group(function () {
     Route::get('/desainer/revisi', fn () => view('desainer.revisions'))->name('desainer.revisions');
 });
 require __DIR__.'/payments.php';
+
+// Peran 6 (Farrel): Modul Dashboard & Laporan
+Route::middleware(['auth', 'role:owner'])->group(function () {
+    Route::get('/owner/dashboard', [DashboardController::class, 'owner'])
+        ->name('dashboard.owner');
+});
