@@ -6,6 +6,7 @@ use App\Http\Controllers\PublicTrackController;
 use App\Http\Controllers\RevisiController;
 use App\Http\Controllers\DesainerTaskController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Utama Publik (Hero + Portofolio + About Us + Testimoni)
@@ -30,7 +31,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Area Khusus Owner (KF-02)
 Route::middleware(['auth', 'role:owner'])->group(function () {
     // Peran 6 (Farrel): Dashboard & Laporan Bulanan
-    Route::get('/owner/dashboard', fn () => view('dashboard.owner'))->name('dashboard.owner');
     Route::get('/owner/laporan', fn () => view('reports.index'))->name('reports.index');
 
     // Peran 2 (Raditya): Data Master & Order
@@ -66,4 +66,6 @@ Route::middleware(['auth', 'role:desainer'])->group(function () {
     Route::get('/desainer/revisi', [RevisiController::class, 'desainerIndex'])->name('desainer.revisions');
     Route::patch('/desainer/revisi/{revisi}/baca', [RevisiController::class, 'markAsRead'])->name('desainer.revisions.read');
 });
+
 require __DIR__.'/payments.php';
+require __DIR__.'/dashboard.php';
