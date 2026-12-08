@@ -15,10 +15,10 @@
         <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050811]/90 via-[#050811]/35 to-transparent"></div>
         <!-- Owner Identity Tag (matching uploaded reference) -->
         <div class="absolute bottom-8 left-16 z-20 flex items-stretch gap-3">
-          <span class="w-1 rounded-full bg-gradient-to-b from-sky-300 via-blue-400 to-indigo-400 shadow-[0_0_12px_rgba(96,165,250,0.85)]"></span>
+          <span class="w-1 rounded-full bg-envyBright from-sky-300 via-blue-400 to-indigo-400"></span>
           <div class="leading-tight">
-            <div class="text-2xl font-normal tracking-tight text-white drop-shadow">Yafa aufa</div>
-            <div class="text-base font-bold tracking-tight text-white/95 drop-shadow">Owner envy studio</div>
+            <div class="text-2xl font-normal tracking-tight text-white drop-shadow">Yafa Aufa</div>
+            <div class="text-base font-normal tracking-tight text-white/95 drop-shadow">Owner Envy Studio</div>
           </div>
         </div>
       </div>
@@ -29,24 +29,23 @@
         <div class="relative pt-6">
           <!-- Dashed Circle Accent behind "We are" -->
           <div class="relative inline-flex items-center ml-[44%] sm:ml-[46%] mb-1">
-            <span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-dashed border-white/55 absolute -top-8 left-4 pointer-events-none"></span>
-            <span class="relative z-10 text-xl sm:text-2xl font-medium tracking-tight text-white">We are</span>
+            <!-- <span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-dashed border-white/55 absolute -top-8 left-4 pointer-events-none"></span> -->
+            <span class="relative z-10 text-lg font-normal text-white/60">We are</span>
           </div>
 
-          <h1 class="hero-headline-fade text-5xl sm:text-7xl lg:text-[84px] font-semibold tracking-[-0.04em] leading-[0.98] whitespace-nowrap">
+          <h1 class="hero-headline-fade text-5xl sm:text-7xl lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.05] text-white whitespace-nowrap">
             Envy Studio
           </h1>
 
-          <p class="mt-6 text-lg sm:text-2xl font-light text-white/85 leading-snug max-w-md tracking-tight">
-            Desain Visual Esports &amp; Gaming<br />
-            Dengan Alur Order Terpadu
+          <p class="mt-6 text-lg sm:text-xl font-normal text-white/70 leading-7">
+            Desain visual esports & gaming / dengan alur order terpadu
           </p>
         </div>
 
         <!-- CTA Pill + Team/Client Proof Row -->
         <div class="flex flex-wrap items-center gap-5">
           <button id="hero-cta-order" type="button"
-            class="inline-flex items-center gap-4 pl-6 pr-2 py-2 rounded-full bg-envyAccent hover:bg-envyBright text-white text-sm font-medium shadow-xl shadow-blue-600/40 transition group">
+            class="inline-flex items-center gap-4 pl-6 pr-2 py-2 rounded-full bg-envyAccent hover:bg-envyBright text-white text-sm font-medium transition group">
             <span>Buat Order</span>
             <span class="w-9 h-9 rounded-full bg-white text-envyAccent flex items-center justify-center group-hover:translate-x-0.5 transition">
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -55,9 +54,9 @@
 
           <div class="flex items-center gap-3">
             <div class="flex -space-x-2.5">
-              <span class="w-9 h-9 rounded-full bg-blue-600 border-2 border-slate-950 flex items-center justify-center text-xs font-bold">Y</span>
-              <span class="w-9 h-9 rounded-full bg-sky-500 border-2 border-slate-950 flex items-center justify-center text-xs font-bold">A</span>
-              <span class="w-9 h-9 rounded-full bg-indigo-600 border-2 border-slate-950 flex items-center justify-center text-xs font-bold">F</span>
+              <span class="w-9 h-9 rounded-full bg-blue-600 border-2 border-slate-950 flex items-center justify-center text-xs font-medium">Y</span>
+              <span class="w-9 h-9 rounded-full bg-sky-500 border-2 border-slate-950 flex items-center justify-center text-xs font-medium">A</span>
+              <span class="w-9 h-9 rounded-full bg-indigo-600 border-2 border-slate-950 flex items-center justify-center text-xs font-medium">F</span>
             </div>
             <div class="text-xs leading-tight text-white/80">
               <div class="font-semibold text-white">40+ Order / Bulan</div>
@@ -86,7 +85,7 @@
             </div>
 
             <div>
-              <div class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Rp35K+</div>
+              <div class="text-3xl sm:text-4xl font-semibold tracking-tight text-white font-mono font-medium tabular-nums tracking-normal">Rp35K+</div>
               <div class="text-xs text-white/65 mt-0.5">Mulai per proyek desain</div>
             </div>
 
@@ -105,10 +104,10 @@
         <div class="max-w-[1380px] mx-auto px-5 sm:px-10 py-16 sm:py-20 space-y-10">
           <!-- Section Header -->
           <div class="text-center max-w-2xl mx-auto space-y-3">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[11px] font-medium tracking-[0.16em] uppercase text-sky-300">
-              Selected Works · Envy Studio
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-xs font-medium tracking-normal text-sky-300">
+              Karya pilihan
             </span>
-            <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
+            <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-white">
               Portofolio Karya Kami
             </h2>
             <p class="text-xs sm:text-sm text-white/65">
@@ -131,13 +130,13 @@
             <div class="lg:col-span-7 space-y-7">
               <div class="inline-flex items-center gap-3">
                 <span class="inline-block w-8 h-[1.5px] bg-[#1d8ff2]"></span>
-                <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#38bdf8]">ABOUT US</span>
+                <span class="text-xs font-medium tracking-normal text-[#38bdf8]">About us</span>
               </div>
 
               <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.03] text-white">
                 The Team<br />
                 Behind Your<br />
-                <span class="italic text-[#1d8ff2]">Vision</span>
+                <span class="text-[#1d8ff2]">Vision</span>
               </h2>
 
               <div class="space-y-4 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-white/70">
@@ -164,7 +163,7 @@
               <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6 bg-[#090f1f]/75">
                 <div class="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
-                    <div class="text-[11px] uppercase tracking-[0.18em] text-[#38bdf8] font-semibold">Envy Studio</div>
+                    <div class="text-xs tracking-normal font-medium">Envy Studio</div>
                     <div class="text-lg font-semibold text-white mt-0.5">Esports &amp; Gaming Creative DNA</div>
                   </div>
                   <span class="px-3 py-1 rounded-full bg-[#1d8ff2]/15 border border-[#1d8ff2]/35 text-[11px] font-semibold text-[#60b5ff]">
@@ -259,8 +258,8 @@
   <div class="relative w-full max-w-4xl glass-card rounded-3xl border border-white/15 overflow-hidden bg-[#060b18]">
     <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
       <div>
-        <div id="lb-tag" class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold"></div>
-        <h3 id="lb-title" class="text-base sm:text-lg font-semibold text-white mt-0.5"></h3>
+        <div id="lb-tag" class="text-xs tracking-normal font-medium"></div>
+        <h3 id="lb-title" class="text-base sm:text-lg font-medium text-white mt-0.5"></h3>
       </div>
       <div class="flex items-center gap-2.5">
         <a href="{{ route('public.order') }}" class="px-4 py-2 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs font-semibold transition">
@@ -334,7 +333,7 @@
       const active = c.id === activeCat;
       return `
         <button type="button" data-pf-cat="${c.id}"
-          class="px-5 py-2.5 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] transition ${
+          class="px-5 py-2.5 rounded-full text-xs font-medium tracking-normal transition ${
             active
               ? 'bg-[#1266E3] text-white shadow-[0_0_24px_rgba(18,102,227,0.55)] border border-blue-400/60'
               : 'bg-[#080B14]/80 text-white/55 border border-white/15 hover:text-white hover:border-white/35'
@@ -439,7 +438,7 @@
     if (!avatarsEl || !trackEl) return;
 
     avatarsEl.innerHTML = TESTIMONIALS.map((t) => `
-      <div class="w-9 h-9 rounded-full border-2 border-[#03060f] bg-gradient-to-br ${t.accent} shadow-md flex items-center justify-center text-[11px] font-bold tracking-wider text-white">
+      <div class="w-9 h-9 rounded-full border-2 border-[#03060f] bg-gradient-to-br ${t.accent} shadow-md flex items-center justify-center text-[11px] font-medium tracking-normal text-white">
         ${t.initials}
       </div>
     `).join('');
@@ -449,7 +448,7 @@
         <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
           <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-gradient-to-br ${t.accent} flex items-center justify-center shadow-inner">
             <div class="absolute inset-0 bg-[#04091a]/35"></div>
-            <span class="relative z-10 text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">${t.initials}</span>
+            <span class="relative z-10 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">${t.initials}</span>
             <div class="testi-fluted-half absolute inset-y-0 right-0 w-1/2 pointer-events-none border-l border-white/20"></div>
           </div>
           <p class="text-sm sm:text-[15px] leading-relaxed text-white/85 pt-1">&ldquo;${t.quote}&rdquo;</p>
@@ -457,7 +456,7 @@
         <div class="flex items-end justify-between gap-4 pt-1">
           <div>
             <div class="text-sm sm:text-base font-semibold text-white tracking-wide">${t.client}</div>
-            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-white/75 mt-0.5">${t.role}</div>
+            <div class="text-xs tracking-normal text-white/75 mt-0.5">${t.role}</div>
           </div>
           <span class="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-xs font-semibold text-white">
             ${t.rating}<span class="text-[11px]">★</span>
@@ -472,7 +471,7 @@
   function updateTestiDots() {
     const dotsEl = $('testi-dots');
     if (!dotsEl) return;
-    dotsEl.innerHTML = TESTIMONIALS.map((_, idx) => `
+    dotsEl.innerHTML = TESTIMONIALS.map((_, idx) => `f
       <button type="button" data-testi-dot="${idx}" aria-label="Slide ${idx + 1}"
         class="h-2 rounded-full transition-all duration-300 ${idx === activeTestiIdx ? 'w-7 bg-[#1d8ff2]' : 'w-2 bg-white/25 hover:bg-white/45'}"></button>
     `).join('');

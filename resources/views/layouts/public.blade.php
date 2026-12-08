@@ -10,6 +10,7 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: { mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] },
           colors: {
             envyAccent: '#1266E3',
             envyBright: '#2B83FF',
@@ -20,10 +21,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- hapus link Inter, ganti dengan ini -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-body { font-family: 'Inter', system-ui, sans-serif; }
+body { font-family: 'Space Grotesk', system-ui, sans-serif; }
 
     /* Vertical Fluted Glass Background (exact ribbed glass effect from reference, tuned to Envy Studio Cobalt Blue) */
     .fluted-stage {
@@ -48,12 +50,12 @@ body { font-family: 'Inter', system-ui, sans-serif; }
       );
       mix-blend-mode: overlay;
     }
-    .hero-headline-fade {
+    /* .hero-headline-fade {
       background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 76%, rgba(255, 255, 255, 0.25) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-    }
+    } */
     .hero-portrait-mask {
       -webkit-mask-image:
         linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.75) 24%, #000 48%, #000 100%),
@@ -129,7 +131,7 @@ body { font-family: 'Inter', system-ui, sans-serif; }
 
       <!-- Center: Envy Studio Full Wordmark Logo (LOGO 4.png) -->
       <a href="{{ route('home') }}" class="flex items-center justify-center order-1 xl:order-2 shrink-0 group" aria-label="Envy Studio Home">
-        <img src="{{ asset('images/envy-logo-full.png') }}" alt="Envy Studio" class="h-7 sm:h-8 w-auto object-contain drop-shadow-[0_4px_14px_rgba(0,85,255,0.45)] group-hover:scale-[1.03] transition" />
+        <img src="{{ asset('images/envy-logo-full.png') }}" alt="Envy Studio" class="h-7 sm:h-8 w-auto object-contain group-hover:scale-[1.03] transition" />
       </a>
 
       <!-- Right: Direct Contact Icons (WhatsApp, Instagram) & Login -->
