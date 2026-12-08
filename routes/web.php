@@ -33,7 +33,7 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
     // Peran 6 (Farrel): Dashboard & Laporan Bulanan
 
     // Peran 2 (Raditya): Data Master & Order
-    Route::get('/owner/orders', fn () => view('orders.index'))->name('orders.index');
+   Route::get('/owner/orders', fn () => view('orders.index'))->name('orders.index');
 
     // Peran 3 (Rasya): Status, Tahap & Penugasan
     Route::get('/owner/penugasan', [AssignmentController::class, 'index'])->name('assignments.index');

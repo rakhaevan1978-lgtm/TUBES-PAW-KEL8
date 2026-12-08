@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 class Order extends Model
@@ -235,7 +236,10 @@ class Order extends Model
             && $this->status !== self::STATUS_SELESAI
             && $this->deadline->isPast();
     }
-
+    public function pembayaran(): HasOne
+    {
+        return $this->hasOne(Pembayaran::class, 'order_id');
+    }
     public function revisi(): HasMany
     {
         return $this->hasMany(Revisi::class, 'order_id');
