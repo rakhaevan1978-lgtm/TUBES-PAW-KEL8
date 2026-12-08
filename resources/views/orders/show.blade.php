@@ -170,8 +170,15 @@
             <div class="flex justify-between text-xs"><span class="text-white/60">Nominal Diterima</span><span class="text-emerald-300 font-medium">Rp {{ number_format((float) $order->pembayaran->nominal_diterima, 0, ',', '.') }}</span></div>
           @endif
         </div>
-        <div class="pt-2">
-          <a href="{{ route('assignments.index', ['q' => $order->kode_order]) }}" class="block w-full text-center px-4 py-2 rounded-full glass-pill text-xs font-medium text-white/85 hover:text-white hover:bg-white/15 transition">Buka di Penugasan Desainer</a>
+        <div class="pt-2 flex flex-col gap-2">
+          @if(Route::has('payments.create') && $order->status === \App\Models\Order::STATUS_MENUNGGU_PEMBAYARAN)
+            <a href="{{ route('payments.create', ['order_id' => $order->id]) }}" class="block w-full text-center px-4 py-2 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-xs font-semibold text-white transition">
+              Catat Pembayaran Order Ini
+            </a>
+          @endif
+          <a href="{{ route('assignments.index', ['q' => $order->kode_order]) }}" class="block w-full text-center px-4 py-2 rounded-full glass-pill text-xs font-medium text-white/85 hover:text-white hover:bg-white/15 transition">
+            Buka di Penugasan Desainer
+          </a>
         </div>
       </div>
     </div>
