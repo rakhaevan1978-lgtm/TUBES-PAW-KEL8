@@ -127,7 +127,7 @@ body { font-family: 'Inter', system-ui, sans-serif; }
       <nav class="glass-pill rounded-full p-1 flex flex-wrap items-center justify-center gap-0.5 text-xs sm:text-[13px]">
         @if($isOwner)
           <a href="{{ route('dashboard.owner') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('dashboard.owner') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
-          <a href="{{ route('orders.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('orders.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Data Order</a>
+          <a href="{{ route('orders.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('orders.*', 'clients.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Data Order</a>
           <a href="{{ route('services.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('services.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Layanan</a>
           <a href="{{ route('assignments.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('assignments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Penugasan</a>
           <a href="{{ route('payments.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('payments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Pembayaran</a>
