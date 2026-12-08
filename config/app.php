@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZZONE', 'Asia/jakarta'),
+    'timezone' => env('APP_TIMEZONE', 'Asia/jakarta'),
 
     /*
     |--------------------------------------------------------------------------

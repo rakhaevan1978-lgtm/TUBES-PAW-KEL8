@@ -11,7 +11,7 @@
             <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">
                 Live Tracking &amp; Revisi · Envy Studio
             </span>
-            <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            <h1 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-white">
                 Track Order &amp; Revisi Klien
             </h1>
             <p class="text-sm text-white/70 mt-1">
@@ -29,7 +29,7 @@
             @csrf
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label for="kode_order" class="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2">
+                    <label for="kode_order" class="block text-sm font-medium tracking-normal text-white/75 mb-2">
                         Order ID
                     </label>
                     <input type="text" id="kode_order" name="kode_order"
@@ -43,7 +43,7 @@
                 </div>
 
                 <div>
-                    <label for="nomor_whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2">
+                    <label for="nomor_whatsapp" class="block text-sm font-medium tracking-normal text-white/75 mb-2">
                         Nomor WhatsApp
                     </label>
                     <input type="text" id="nomor_whatsapp" name="nomor_whatsapp"
@@ -114,10 +114,10 @@
         <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
                 <div>
-                    <div class="text-[11px] uppercase tracking-[0.16em] text-sky-300 font-semibold">
+                    <div class="text-xs tracking-normal font-medium">
                         {{ $order->kode_order }} · {{ $order->layanan->nama_layanan ?? 'Layanan Desain' }}
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-semibold text-white mt-1">{{ $order->judul }}</h2>
+                    <h2 class="text-xl sm:text-2xl font-medium text-white mt-1">{{ $order->judul }}</h2>
                     @if ($order->subjudul)
                         <p class="text-xs text-white/60 mt-0.5">{{ $order->subjudul }}</p>
                     @endif
@@ -130,7 +130,7 @@
 
             <!-- Timeline Tahapan Pengerjaan -->
             <div class="space-y-2.5">
-                <div class="text-[11px] uppercase tracking-wider text-white/55 font-semibold">Timeline Tahap Pengerjaan</div>
+                <div class="text-xs tracking-normal font-medium">Timeline Tahap Pengerjaan</div>
                 <div class="grid grid-cols-3 gap-3">
                     @foreach ($tahapList as $key => $label)
                         @php
@@ -188,10 +188,10 @@
         @if (in_array($order->tahap, ['sketsa', 'finishing', 'final_file'], true))
             <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 space-y-5">
                 <div>
-                    <div class="text-[11px] uppercase tracking-[0.16em] text-sky-300 font-semibold">Ajukan Revisi</div>
-                    <h3 class="text-lg font-semibold text-white mt-0.5">Form Catatan Revisi Klien</h3>
+                    <div class="text-xs tracking-normal font-medium">Ajukan Revisi</div>
+                    <h3 class="text-lg font-medium text-white mt-0.5">Form Catatan Revisi Klien</h3>
                     <p class="text-xs text-white/60 mt-1">
-                        Revisi dicatat pada tahap <span class="text-white font-semibold uppercase">{{ str_replace('_', ' ', $order->tahap) }}</span> dan menunggu penilaian Owner.
+                        Revisi dicatat pada tahap <span class="text-white font-medium">{{ ucfirst(str_replace('_', ' ', $order->tahap)) }}</span> dan menunggu penilaian Owner.
                     </p>
                 </div>
 
@@ -226,8 +226,8 @@
         <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 space-y-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <div class="text-[11px] uppercase tracking-[0.16em] text-sky-300 font-semibold">Log Revisi</div>
-                    <h3 class="text-lg font-semibold text-white mt-0.5">Riwayat Pengajuan Revisi</h3>
+                    <div class="text-xs tracking-normal font-medium">Log Revisi</div>
+                    <h3 class="text-lg font-medium text-white mt-0.5">Riwayat Pengajuan Revisi</h3>
                 </div>
                 <span class="px-3 py-1 rounded-full glass-pill text-xs text-white/80">
                     {{ $order->revisi->count() }} Revisi
@@ -251,7 +251,7 @@
                         <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 text-[11px]">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-semibold uppercase">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-medium">
                                         Tahap: {{ str_replace('_', ' ', $rev->tahap_saat_ini) }}
                                     </span>
                                     @if ($rev->jenis)
