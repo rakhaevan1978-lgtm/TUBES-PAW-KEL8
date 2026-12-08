@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\Revisi;
 use Illuminate\Http\Request;
+use App\Models\Client;
 use Illuminate\Support\Facades\Validator;
 
 class PublicTrackController extends Controller
@@ -24,12 +25,15 @@ class PublicTrackController extends Controller
             'nomor_whatsapp.required' => 'Nomor WhatsApp wajib diisi.',
         ]);
 
+        $rawWa = trim($validated['nomor_whatsapp']);
+        $normalizedWa = Client::normalizeWhatsapp($rawWa);
+
         $order = Order::with(['klien', 'layanan', 'desainer', 'revisi' => function ($q) {
                 $q->orderBy('created_at', 'desc');
             }])
             ->where('kode_order', trim($validated['kode_order']))
-            ->whereHas('klien', function ($query) use ($validated) {
-                $query->where('nomor_whatsapp', trim($validated['nomor_whatsapp']));
+            ->whereHas('klien', function ($query) use ($rawWa, $normalizedWa) {
+                $query->whereIn('nomor_whatsapp', array_values(array_unique(array_filter([$rawWa, $normalizedWa]))));
             })
             ->first();
 
@@ -46,12 +50,15 @@ class PublicTrackController extends Controller
     {
         $nomorWa = trim((string) $request->input('nomor_whatsapp'));
 
+        $rawWa = trim((string) $request->input('nomor_whatsapp'));
+        $normalizedWa = Client::normalizeWhatsapp($rawWa);
+
         $order = Order::with(['klien', 'layanan', 'desainer', 'revisi' => function ($q) {
                 $q->orderBy('created_at', 'desc');
             }])
             ->where('kode_order', $kode_order)
-            ->whereHas('klien', function ($query) use ($nomorWa) {
-                $query->where('nomor_whatsapp', $nomorWa);
+            ->whereHas('klien', function ($query) use ($rawWa, $normalizedWa) {
+                $query->whereIn('nomor_whatsapp', array_values(array_unique(array_filter([$rawWa, $normalizedWa]))));
             })
             ->firstOrFail();
 

@@ -16,8 +16,7 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">Peran 2 · Data Order &amp; Klien (KF-03, KF-04, KF-05)</span>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Daftar Order &amp; Data Klien</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">Daftar Order & Data Klien</h1>
       <p class="text-sm text-white/65 mt-1">Kelola order masuk beserta informasi klien, brief terstruktur, dan riwayat order tiap klien.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2.5 self-start">
@@ -25,7 +24,7 @@
         <i data-lucide="users" class="w-4 h-4"></i>
         <span>Kelola Klien</span>
       </a>
-      <a href="{{ route('orders.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-500/20 inline-flex items-center gap-2">
+      <a href="{{ route('orders.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2">
         <i data-lucide="plus" class="w-4 h-4"></i>
         <span>Order Manual</span>
       </a>
@@ -33,22 +32,23 @@
   </div>
 
   <!-- Ringkasan Cepat -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-xs text-white/60">Total Order</div>
-      <div class="text-2xl font-bold text-white mt-1">{{ $summary['total'] }}</div>
-    </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-xs text-white/60">Menunggu Pembayaran</div>
-      <div class="text-2xl font-bold text-amber-300 mt-1">{{ $summary['menunggu_pembayaran'] }}</div>
-    </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-xs text-white/60">Dalam Proses</div>
-      <div class="text-2xl font-bold text-sky-300 mt-1">{{ $summary['aktif'] }}</div>
-    </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-xs text-white/60">Selesai</div>
-      <div class="text-2xl font-bold text-emerald-300 mt-1">{{ $summary['selesai'] }}</div>
+    <div class="glass-card rounded-2xl border border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+      <div class="p-5">
+        <div class="text-xs text-white/55">Total Order</div>
+        <div class="text-2xl sm:text-3xl font-semibold text-white mt-1.5 tabular-nums">{{ $summary['total'] }}</div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs text-white/55">Menunggu Pembayaran</div>
+        <div class="text-2xl sm:text-3xl font-semibold text-amber-300 mt-1.5 tabular-nums">{{ $summary['menunggu_pembayaran'] }}</div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs text-white/55">Dalam Proses</div>
+        <div class="text-2xl sm:text-3xl font-semibold text-sky-300 mt-1.5 tabular-nums">{{ $summary['aktif'] }}</div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs text-white/55">Selesai</div>
+        <div class="text-2xl sm:text-3xl font-semibold text-emerald-300 mt-1.5 tabular-nums">{{ $summary['selesai'] }}</div>
+      </div>
     </div>
   </div>
 
@@ -57,14 +57,14 @@
     <input type="text" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Cari Order ID, judul, atau klien..."
       class="lg:col-span-2 rounded-xl bg-white/5 border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-sky-400" />
 
-    <select name="status" class="rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+    <select name="status" class="rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
       <option value="">Semua Status</option>
       @foreach($statuses as $key => $label)
         <option value="{{ $key }}" @selected(($filters['status'] ?? '') === $key)>{{ $label }}</option>
       @endforeach
     </select>
 
-    <select name="layanan_id" class="rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+    <select name="layanan_id" class="rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
       <option value="">Semua Layanan</option>
       @foreach($services as $svc)
         <option value="{{ $svc->id }}" @selected((string)($filters['layanan_id'] ?? '') === (string)$svc->id)>{{ $svc->nama_layanan }}</option>
@@ -72,7 +72,7 @@
     </select>
 
     <div class="flex gap-2">
-      <select name="sort" class="flex-1 rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+      <select name="sort" class="flex-1 rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
         <option value="terbaru" @selected(($filters['sort'] ?? 'terbaru') === 'terbaru')>Terbaru</option>
         <option value="deadline" @selected(($filters['sort'] ?? '') === 'deadline')>Deadline Terdekat</option>
         <option value="terlama" @selected(($filters['sort'] ?? '') === 'terlama')>Terlama</option>
@@ -82,9 +82,9 @@
   </form>
 
   <!-- Tabel Order -->
-  <div class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+  <div class="glass-card rounded-2xl border border-white/12 overflow-hidden">
     <div class="overflow-x-auto">
-      <table class="w-full text-left text-xs sm:text-sm">
+      <table class="w-full text-left text-xs sm:text-sm tabular-nums">
         <thead class="bg-white/5 border-b border-white/10 text-[11px] uppercase tracking-wider text-white/60">
           <tr>
             <th class="px-5 py-3.5">Order ID</th>

@@ -39,10 +39,10 @@ class PublicOrderController extends Controller
             'layanan_id' => ['required', 'exists:services,id'],
             'judul' => ['required', 'string', 'max:150'],
             'subjudul' => ['nullable', 'string', 'max:255'],
-            'warna_tema' => ['nullable', 'string', 'max:100'],
+            'warna_tema' => ['required', 'string', 'max:100'],
             'referensi' => ['nullable', 'url', 'max:1000'],
             'deadline' => ['required', 'date', 'after_or_equal:today'],
-            'catatan' => ['nullable', 'string', 'max:2000'],
+            'catatan' => ['required', 'string', 'max:2000'],
         ], [
             'nama.required' => 'Nama lengkap wajib diisi.',
             'nama.max' => 'Nama lengkap maksimal 100 karakter.',

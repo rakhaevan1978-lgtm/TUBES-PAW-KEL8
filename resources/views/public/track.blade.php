@@ -66,7 +66,7 @@
 
             <div class="flex justify-end">
                 <button type="submit"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition">
                     <i data-lucide="search" class="w-4 h-4"></i>
                     <span>Cek Status Order</span>
                 </button>
@@ -163,8 +163,16 @@
                 </div>
             </div>
 
-            <!-- Link Hasil Desain -->
-            @if ($order->link_hasil)
+            <!-- Link Hasil Desain (KF-16: aktif 7 hari sejak selesai) -->
+            @php
+                $batasAksesHasil = $order->selesai_pada?->copy()->addDays(7);
+                $bisaAksesHasil = $order->link_hasil
+                    && $order->status === 'selesai'
+                    && $batasAksesHasil
+                    && $batasAksesHasil->isFuture();
+            @endphp
+
+            @if ($bisaAksesHasil)
                 <div class="rounded-2xl bg-[#1d8ff2]/10 border border-[#1d8ff2]/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-[#1d8ff2]/20 text-sky-300 flex items-center justify-center shrink-0">
@@ -172,7 +180,9 @@
                         </div>
                         <div>
                             <div class="text-xs font-semibold text-white">Hasil / Preview Desain Tersedia</div>
-                            <div class="text-[11px] text-white/60">Periksa tautan di samping sebelum mengajukan catatan revisi.</div>
+                            <div class="text-[11px] text-white/60">
+                                Tautan dapat diakses hingga {{ $batasAksesHasil->locale('id')->translatedFormat('d M Y, H:i') }} WIB (garansi revisi 7 hari).
+                            </div>
                         </div>
                     </div>
                     <a href="{{ $order->link_hasil }}" target="_blank" rel="noopener noreferrer"
@@ -180,6 +190,10 @@
                         <span>Buka Link Hasil</span>
                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
+                </div>
+            @elseif ($order->status === 'selesai' && $order->link_hasil && $batasAksesHasil && $batasAksesHasil->isPast())
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-xs text-white/60">
+                    Masa akses tautan hasil (7 hari sejak selesai) telah berakhir. Hubungi admin Envy Studio jika membutuhkan salinan ulang.
                 </div>
             @endif
         </div>
@@ -213,7 +227,7 @@
 
                     <div class="flex justify-end">
                         <button type="submit"
-                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition">
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition">
                             <i data-lucide="send" class="w-4 h-4"></i>
                             <span>Kirim Revisi</span>
                         </button>

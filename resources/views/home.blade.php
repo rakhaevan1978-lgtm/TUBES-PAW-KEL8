@@ -149,7 +149,7 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <a href="{{ route('public.order') }}"   class="nav-jump px-6 py-3 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold tracking-wide transition shadow-lg shadow-blue-500/20">
+                <a href="{{ route('public.order') }}"   class="nav-jump px-6 py-3 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold tracking-wide transition">
                   Mulai Order Desain →
                 </a>
                 <a href="https://wa.me/6281528535041" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full glass-pill text-white/90 hover:bg-white/15 text-xs sm:text-sm font-medium transition">

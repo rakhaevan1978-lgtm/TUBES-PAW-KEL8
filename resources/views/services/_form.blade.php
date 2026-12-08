@@ -29,7 +29,7 @@
 
   <div>
     <label for="status" class="block text-xs font-medium text-white/75 mb-2">Status Layanan <span class="text-rose-400">*</span></label>
-    <select id="status" name="status" required class="w-full rounded-2xl bg-[#0a1328] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#1d8ff2]">
+    <select id="status" name="status" required class="w-full rounded-2xl bg-[#071126] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#1d8ff2]">
       <option value="aktif" @selected(old('status', $service->status ?? 'aktif') === 'aktif')>Aktif (Tampil di Form Publik)</option>
       <option value="nonaktif" @selected(old('status', $service->status ?? 'aktif') === 'nonaktif')>Nonaktif</option>
     </select>

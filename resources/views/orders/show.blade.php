@@ -27,7 +27,7 @@
           <span class="px-3 py-1 rounded-full glass-pill text-xs text-white/80">Tahap: {{ \App\Models\Order::TAHAP_LABELS[$order->tahap] ?? $order->tahap }}</span>
         @endif
       </div>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">{{ $order->judul }}</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">{{ $order->judul }}</h1>
       @if($order->subjudul)
         <p class="text-sm text-white/65 mt-1">{{ $order->subjudul }}</p>
       @endif
@@ -48,7 +48,7 @@
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 space-y-6">
-      <div class="glass-card rounded-3xl p-6 sm:p-7 border border-white/15 space-y-5">
+      <div class="glass-card rounded-2xl p-6 sm:p-7 border border-white/15 space-y-5">
         <div class="flex items-center justify-between border-b border-white/10 pb-3">
           <h2 class="text-base font-semibold text-white">Brief Terstruktur</h2>
           <span class="text-xs text-white/50">Dibuat {{ $order->created_at?->format('d M Y H:i') }}</span>
@@ -104,7 +104,7 @@
         @endif
       </div>
 
-      <div class="glass-card rounded-3xl p-6 sm:p-7 border border-white/15 space-y-4">
+      <div class="glass-card rounded-2xl p-6 sm:p-7 border border-white/15 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-semibold text-white">Riwayat Revisi ({{ $order->revisi->count() }})</h2>
           <a href="{{ route('owner.revisions') }}" class="text-xs text-sky-300 hover:underline">Kelola Revisi →</a>
@@ -133,7 +133,7 @@
     </div>
 
     <div class="space-y-6">
-      <div class="glass-card rounded-3xl p-6 border border-white/15 space-y-4">
+      <div class="glass-card rounded-2xl p-6 border border-white/15 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-semibold text-white">Data Klien</h2>
           @if($order->klien)
@@ -155,7 +155,7 @@
         @endif
       </div>
 
-      <div class="glass-card rounded-3xl p-6 border border-white/15 space-y-4">
+      <div class="glass-card rounded-2xl p-6 border border-white/15 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-semibold text-white">Harga &amp; Pembayaran</h2>
           @if($order->pembayaran)

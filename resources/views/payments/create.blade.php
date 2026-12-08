@@ -5,13 +5,13 @@
 @section('content')
 @php
   $inp = 'w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-sky-400';
-  $sel = 'w-full rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400';
+  $sel = 'w-full rounded-xl bg-[#071126] border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400';
   $lbl = 'block text-xs text-white/70 mb-1.5';
   $err = 'text-xs text-rose-300 mt-1';
 @endphp
 <div class="space-y-6 max-w-3xl">
   <div>
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Catat Pembayaran</h1>
+    <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Catat Pembayaran</h1>
     <p class="text-sm text-white/65 mt-1">Isi nominal, metode, dan bukti bayar untuk satu order. Status awal: menunggu verifikasi.</p>
   </div>
 
@@ -21,7 +21,7 @@
     </div>
   @endif
 
-  <form method="POST" action="{{ route('payments.store') }}" class="glass-card rounded-3xl border border-white/10 p-6 space-y-5">
+  <form method="POST" action="{{ route('payments.store') }}" class="glass-card rounded-2xl border border-white/10 p-6 space-y-5">
     @csrf
     <div>
       <label for="order_id" class="{{ $lbl }}">Order *</label>
@@ -81,7 +81,7 @@
 
     <div class="flex gap-3 pt-2">
       <a href="{{ route('payments.index') }}" class="px-5 py-2.5 rounded-full glass-pill text-white/85 text-sm font-semibold">Batal</a>
-      <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-sm font-semibold transition shadow-lg shadow-blue-500/20">Simpan Pembayaran</button>
+      <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-sm font-semibold transition">Simpan Pembayaran</button>
     </div>
   </form>
 </div>

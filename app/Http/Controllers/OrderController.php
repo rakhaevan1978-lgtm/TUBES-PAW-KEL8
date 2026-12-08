@@ -53,10 +53,10 @@ class OrderController extends Controller
             'layanan_id' => ['required', 'exists:services,id'],
             'judul' => ['required', 'string', 'max:150'],
             'subjudul' => ['nullable', 'string', 'max:255'],
-            'warna_tema' => ['nullable', 'string', 'max:100'],
+            'warna_tema' => ['required', 'string', 'max:100'],
             'referensi' => ['nullable', 'url', 'max:1000'],
             'deadline' => ['required', 'date'],
-            'catatan' => ['nullable', 'string', 'max:2000'],
+            'catatan' => ['required', 'string', 'max:2000'],
             'harga_final' => ['nullable', 'numeric', 'min:0'],
         ];
 
@@ -74,6 +74,11 @@ class OrderController extends Controller
             'deadline.required' => 'Tanggal deadline wajib diisi.',
             'harga_final.numeric' => 'Harga final harus berupa angka.',
             'harga_final.min' => 'Harga final tidak boleh kurang dari 0.',
+            'warna_tema.required' => 'Warna tema wajib diisi.',
+            'warna_tema.max' => 'Warna tema maksimal 100 karakter.',
+            'catatan.required' => 'Catatan konsep dan detail brief wajib diisi.',
+            'catatan.min' => 'Catatan konsep minimal 10 karakter agar arahan desain jelas.',
+            'catatan.max' => 'Catatan konsep maksimal 2000 karakter.',
         ];
 
         if ($clientMode === 'existing') {

@@ -7,10 +7,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-            <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">
-                Tindak Lanjut Revisi · Panel Desainer
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">
                 Daftar Revisi Tugas Saya
             </h1>
             <p class="text-sm text-white/65 mt-1">
@@ -37,14 +34,14 @@
 
     <!-- Daftar Revisi untuk Desainer -->
     @if ($revisis->isEmpty())
-        <div class="glass-card rounded-3xl p-10 border border-white/15 text-center space-y-2">
+        <div class="glass-card rounded-2xl p-10 border border-white/15 text-center space-y-2">
             <div class="text-sm font-semibold text-white">Tidak ada catatan revisi aktif</div>
             <p class="text-xs text-white/55">Belum ada revisi yang disetujui Owner pada pesanan yang ditugaskan kepada Anda.</p>
         </div>
     @else
         <div class="space-y-4">
             @foreach ($revisis as $rev)
-                <div class="glass-card rounded-3xl p-6 border {{ is_null($rev->dibaca_pada) ? 'border-[#1d8ff2]/50 bg-[#0b152c]/80' : 'border-white/15' }} space-y-4">
+                <div class="glass-card rounded-2xl p-6 border {{ is_null($rev->dibaca_pada) ? 'border-[#1d8ff2]/50 bg-[#0b152c]/80' : 'border-white/15' }} space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -73,7 +70,7 @@
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit"
-                                        class="px-4 py-2 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs font-semibold transition shadow-lg shadow-blue-600/25">
+                                        class="px-4 py-2 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs font-semibold transition">
                                         Tandai Sudah Dibaca
                                     </button>
                                 </form>

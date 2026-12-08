@@ -4,10 +4,10 @@
 
 @section('content')
 <main class="flex-1 w-full max-w-md mx-auto px-5 py-12 flex items-center">
-  <div class="w-full glass-card rounded-3xl p-7 sm:p-8 border border-white/15 space-y-6">
+  <div class="w-full glass-card rounded-2xl p-7 sm:p-8 border border-white/15 space-y-6">
     <div class="text-center space-y-2">
-      <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 uppercase tracking-widest">Workspace Internal · KF-01</span>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Masuk ke Envy Studio</h1>
+      <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 uppercase tracking-widest">Workspace Internal</span>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Masuk ke Envy Studio</h1>
       <p class="text-xs text-white/65">Khusus Owner dan Desainer. Klien tidak perlu login untuk order atau tracking.</p>
     </div>
 
@@ -38,7 +38,7 @@
         <span>Ingat sesi saya</span>
       </label>
 
-      <button type="submit" class="w-full py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-sm font-semibold transition shadow-lg shadow-blue-500/25">
+      <button type="submit" class="w-full py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-sm font-semibold transition">
         Masuk ke Workspace →
       </button>
     </form>

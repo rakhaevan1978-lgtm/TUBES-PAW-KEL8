@@ -10,6 +10,7 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: { mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] },
           colors: {
             envyAccent: '#1266E3',
             envyBright: '#2B83FF',
@@ -20,10 +21,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-body { font-family: 'Inter', system-ui, sans-serif; }
+body { font-family: 'Space Grotesk', system-ui, sans-serif; }
 
     /* Vertical Fluted Glass Background (exact ribbed glass effect from reference, tuned to Envy Studio Cobalt Blue) */
     .fluted-stage {

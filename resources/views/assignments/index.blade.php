@@ -5,7 +5,7 @@
 @section('content')
 @php
   $inp = 'rounded-xl bg-white/5 border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-sky-400';
-  $sel = 'rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400';
+  $sel = 'rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400';
   $statusBadge = [
     'menunggu_pembayaran' => 'bg-slate-500/20 text-slate-200 border-slate-400/30',
     'antrian' => 'bg-amber-500/20 text-amber-200 border-amber-400/35',
@@ -18,7 +18,7 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Penugasan &amp; Tahapan Order</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">Penugasan &amp; Tahapan Order</h1>
       <p class="text-sm text-white/65 mt-1">Tugaskan order ke desainer aktif, alihkan penugasan jika berhalangan, dan pantau status serta tahap pengerjaan.</p>
     </div>
     @if(request()->hasAny(['q', 'klien_id', 'status', 'layanan_id', 'desainer_id', 'bulan', 'sort']))
@@ -29,22 +29,22 @@
   </div>
 
   <!-- Ringkasan Status -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Dalam Antrian</div>
-      <div class="text-2xl font-semibold text-amber-300 mt-1">{{ $ringkasan['antrian'] }}</div>
+  <div class="glass-card rounded-2xl border border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+    <div class="p-5">
+      <div class="text-xs text-white/55">Dalam Antrian</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-amber-300 mt-1.5 tabular-nums">{{ $ringkasan['antrian'] }}</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Sedang Dikerjakan</div>
-      <div class="text-2xl font-semibold text-sky-300 mt-1">{{ $ringkasan['dikerjakan'] }}</div>
+    <div class="p-5">
+      <div class="text-xs text-white/55">Sedang Dikerjakan</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-sky-300 mt-1.5 tabular-nums">{{ $ringkasan['dikerjakan'] }}</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Revisi</div>
-      <div class="text-2xl font-semibold text-rose-300 mt-1">{{ $ringkasan['revisi'] }}</div>
+    <div class="p-5">
+      <div class="text-xs text-white/55">Revisi</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-rose-300 mt-1.5 tabular-nums">{{ $ringkasan['revisi'] }}</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Selesai</div>
-      <div class="text-2xl font-semibold text-emerald-300 mt-1">{{ $ringkasan['selesai'] }}</div>
+    <div class="p-5">
+      <div class="text-xs text-white/55">Selesai</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-emerald-300 mt-1.5 tabular-nums">{{ $ringkasan['selesai'] }}</div>
     </div>
   </div>
 
@@ -103,7 +103,7 @@
   </form>
 
   <!-- Tabel Penugasan & Status Order -->
-  <div class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+  <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs sm:text-sm">
         <thead class="bg-white/5 border-b border-white/10 text-[11px] uppercase tracking-wider text-white/60">

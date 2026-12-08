@@ -10,8 +10,7 @@
 <div class="max-w-4xl mx-auto space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">Peran 2 · Order Manual Owner (KF-04, KF-05)</span>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Buat Order Manual</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Buat Order Manual</h1>
       <p class="text-sm text-white/65 mt-1">Khusus order repeat atau order mendadak yang masuk langsung melalui Owner.</p>
     </div>
     <a href="{{ route('orders.index') }}" class="px-4 py-2 rounded-full glass-pill text-xs font-medium text-white/80 hover:text-white self-start transition">← Kembali ke Daftar Order</a>
@@ -28,7 +27,7 @@
     </div>
   @endif
 
-  <form action="{{ route('orders.store') }}" method="POST" class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 space-y-6">
+  <form action="{{ route('orders.store') }}" method="POST" class="glass-card rounded-2xl p-6 sm:p-8 border border-white/15 space-y-6">
     @csrf
 
     <div class="space-y-4">
@@ -46,7 +45,7 @@
 
       <div id="panel-existing-client" class="{{ $clientMode === 'existing' ? '' : 'hidden' }}">
         <label for="klien_id" class="block text-xs font-medium text-white/75 mb-2">Pilih Klien <span class="text-rose-400">*</span></label>
-        <select id="klien_id" name="klien_id" class="w-full rounded-2xl bg-[#0a1328] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#1d8ff2]">
+        <select id="klien_id" name="klien_id" class="w-full rounded-2xl bg-[#071126] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#1d8ff2]">
           <option value="">— Pilih Klien —</option>
           @foreach($clients as $client)
             <option value="{{ $client->id }}" @selected((string) $selectedClientId === (string) $client->id)>{{ $client->nama }} ({{ $client->nomor_whatsapp }})</option>
@@ -88,7 +87,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label for="layanan_id" class="block text-xs font-medium text-white/75 mb-2">Pilih Layanan <span class="text-rose-400">*</span></label>
-          <select id="layanan_id" name="layanan_id" required class="w-full rounded-2xl bg-[#0a1328] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#1d8ff2]">
+          <select id="layanan_id" name="layanan_id" required class="w-full rounded-2xl bg-[#071126] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#1d8ff2]">
             <option value="">— Pilih Layanan —</option>
             @foreach($services as $svc)
               <option value="{{ $svc->id }}" @selected((string) old('layanan_id') === (string) $svc->id)>{{ $svc->nama_layanan }} (Rp {{ number_format((float) $svc->harga_standar, 0, ',', '.') }})</option>
@@ -120,9 +119,10 @@
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2]" />
         </div>
         <div>
-          <label for="warna_tema" class="block text-xs font-medium text-white/75 mb-2">Warna Tema (Opsional)</label>
-          <input type="text" id="warna_tema" name="warna_tema" value="{{ old('warna_tema') }}" placeholder="Contoh: Hitam & Emas"
+          <label for="warna_tema" class="block text-xs font-medium text-white/75 mb-2">Warna Tema <span class="text-rose-400">*</span></label>
+          <input type="text" id="warna_tema" name="warna_tema" value="{{ old('warna_tema') }}" placeholder="Contoh: Hitam & Emas" required
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2]" />
+          @error('warna_tema') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
         <div>
           <label for="deadline" class="block text-xs font-medium text-white/75 mb-2">Deadline <span class="text-rose-400">*</span></label>
@@ -131,22 +131,23 @@
           @error('deadline') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
         <div class="sm:col-span-2">
-          <label for="referensi" class="block text-xs font-medium text-white/75 mb-2">Tautan Referensi (Opsional)</label>
+          <label for="referensi" class="block text-xs font-medium text-white/75 mb-2">Tautan Referensi Desain <span class="text-white/40 font-normal">(Opsional · Link Pinterest / Google Drive / Behance)</span></label>
           <input type="url" id="referensi" name="referensi" value="{{ old('referensi') }}" placeholder="https://..."
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2]" />
           @error('referensi') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
         <div class="sm:col-span-2">
-          <label for="catatan" class="block text-xs font-medium text-white/75 mb-2">Catatan Konsep (Opsional)</label>
-          <textarea id="catatan" name="catatan" rows="3" placeholder="Detail konsep, ukuran, atau permintaan khusus..."
+          <label for="catatan" class="block text-xs font-medium text-white/75 mb-2">Catatan Konsep & Detail Brief <span class="text-rose-400">*</span></label>
+          <textarea id="catatan" name="catatan" rows="3" minlength="10" required placeholder="Detail konsep, ukuran, atau permintaan khusus..."
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2]">{{ old('catatan') }}</textarea>
+          @error('catatan') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
       </div>
     </div>
 
     <div class="pt-2 flex justify-end gap-3">
       <a href="{{ route('orders.index') }}" class="px-5 py-2.5 rounded-full glass-pill text-xs sm:text-sm font-medium text-white/80 hover:text-white transition">Batal</a>
-      <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-500/20 transition">Simpan Order Manual</button>
+      <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition">Simpan Order Manual</button>
     </div>
   </form>
 </div>

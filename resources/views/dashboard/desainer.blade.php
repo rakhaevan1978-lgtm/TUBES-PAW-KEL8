@@ -58,7 +58,7 @@
 
     <div class="p-5">
       <div class="text-xs text-white/55">Deadline terdekat</div>
-      <div class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1.5 text-white tabular-nums">
+      <div class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] mt-1.5 text-white tabular-nums">
         {{ $deadlineTerdekat ? $formatTanggal($deadlineTerdekat) : '—' }}
       </div>
       <div class="text-[11px] mt-1 tabular-nums">
