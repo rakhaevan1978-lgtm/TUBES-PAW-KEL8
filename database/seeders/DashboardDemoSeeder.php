@@ -47,6 +47,7 @@ class DashboardDemoSeeder extends Seeder
                 'harga_final' => 250000,
                 'status' => 'dikerjakan',
                 'tahap' => 'finishing',
+                'link_preview' => 'https://drive.google.com/drive/folders/demo-preview-garuda',
                 'bayar_status' => 'lunas',
                 'bayar_nominal' => 250000,
                 'bayar_tanggal' => $hariIni->copy()->subDays(5)->toDateString(),
@@ -63,6 +64,7 @@ class DashboardDemoSeeder extends Seeder
                 'harga_final' => 150000,
                 'status' => 'revisi',
                 'tahap' => 'sketsa',
+                'link_preview' => 'https://drive.google.com/drive/folders/demo-preview-poster',
                 'bayar_status' => 'lunas',
                 'bayar_nominal' => 150000,
                 'bayar_tanggal' => $hariIni->copy()->subDays(4)->toDateString(),
@@ -227,6 +229,7 @@ class DashboardDemoSeeder extends Seeder
                     'status' => $item['status'],
                     'tahap' => $item['tahap'],
                     'link_hasil' => $item['link_hasil'] ?? null,
+                    'link_preview' => $item['link_preview'] ?? null,
                     'dibuat_oleh' => $owner?->id,
                     'selesai_pada' => $item['selesai_pada'] ?? null,
                 ]

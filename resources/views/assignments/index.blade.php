@@ -132,6 +132,13 @@
                     <span class="ml-1 px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/30 text-[10px]">Terlambat</span>
                   @endif
                 </div>
+                @if($order->link_preview)
+                  <div>
+                    <a href="{{ $order->link_preview }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-indigo-300 hover:underline">
+                      <i data-lucide="eye" class="w-3 h-3"></i> Lihat Pratinjau
+                    </a>
+                  </div>
+                @endif
                 @if($order->link_hasil)
                   <a href="{{ $order->link_hasil }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-sky-300 hover:underline">
                     <i data-lucide="external-link" class="w-3 h-3"></i> Lihat Link Hasil
