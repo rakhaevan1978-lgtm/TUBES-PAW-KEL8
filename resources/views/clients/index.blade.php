@@ -6,15 +6,14 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">Peran 2 · Data Master Klien (KF-03)</span>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Data Klien</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Data Klien</h1>
       <p class="text-sm text-white/65 mt-1">Kelola daftar klien berdasarkan nomor WhatsApp unik beserta riwayat order masing-masing.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2.5 self-start">
       <a href="{{ route('orders.index') }}" class="px-4 py-2.5 rounded-full glass-pill text-white/85 hover:text-white hover:bg-white/15 text-xs sm:text-sm font-medium transition">
         ← Daftar Order
       </a>
-      <a href="{{ route('clients.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-500/20 inline-flex items-center gap-2">
+      <a href="{{ route('clients.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2">
         <i data-lucide="user-plus" class="w-4 h-4"></i>
         <span>Tambah Klien</span>
       </a>
@@ -32,7 +31,7 @@
     </div>
   </form>
 
-  <div class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+  <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs sm:text-sm">
         <thead class="bg-white/5 border-b border-white/10 text-[11px] uppercase tracking-wider text-white/60">

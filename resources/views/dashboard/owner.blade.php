@@ -59,7 +59,7 @@
 
     <div class="p-5">
       <div class="text-xs text-white/55">Pembayaran bulan ini</div>
-      <div class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1.5 text-emerald-300 tabular-nums">{{ $rp($pembayaranBulanIni) }}</div>
+      <div class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] mt-1.5 text-emerald-300 tabular-nums">{{ $rp($pembayaranBulanIni) }}</div>
       <div class="text-[11px] text-white/45 mt-1">Lunas · {{ $hariIni->copy()->locale('id')->translatedFormat('F Y') }}</div>
     </div>
   </section>

@@ -442,8 +442,10 @@ class DashboardService
     private function getDaftarTahunLaporan(): array
     {
         $tahunSekarang = (int) Carbon::now(self::TIMEZONE)->year;
-        $minOrderYear = Order::min(DB::raw('YEAR(created_at)'));
-        $tahunAwal = $minOrderYear ? min((int) $minOrderYear, $tahunSekarang) : $tahunSekarang;
+        $minCreatedAt = Order::min('created_at');
+        $tahunAwal = $minCreatedAt
+            ? min((int) Carbon::parse($minCreatedAt)->year, $tahunSekarang)
+            : $tahunSekarang;
 
         $daftar = [];
         for ($t = $tahunSekarang; $t >= $tahunAwal; $t--) {

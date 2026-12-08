@@ -6,7 +6,7 @@
 @php $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.'); @endphp
 <div class="space-y-6">
   <div>
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Verifikasi Pembayaran</h1>
+    <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Verifikasi Pembayaran</h1>
     <p class="text-sm text-white/65 mt-1">Detail order, riwayat pembayaran, dan keputusan verifikasi oleh Owner.</p>
   </div>
 
@@ -15,7 +15,7 @@
   @endif
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-    <section class="glass-card rounded-3xl border border-white/10 p-5 space-y-3 text-sm">
+    <section class="glass-card rounded-2xl border border-white/10 p-5 space-y-3 text-sm">
       <h3 class="font-semibold text-sky-300">Detail Order</h3>
       <dl class="space-y-2 text-white/85">
         <div class="flex justify-between"><dt class="text-white/55">Order</dt><dd class="font-semibold">{{ $p->kode_order ?? '#'.$p->order_id }}</dd></div>
@@ -26,7 +26,7 @@
       </dl>
     </section>
 
-    <section class="glass-card rounded-3xl border border-white/10 p-5 space-y-4 text-sm">
+    <section class="glass-card rounded-2xl border border-white/10 p-5 space-y-4 text-sm">
       <h3 class="font-semibold text-sky-300">Riwayat Pembayaran</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
@@ -61,7 +61,7 @@
       </dl>
     </section>
 
-    <section class="glass-card rounded-3xl border border-white/10 p-5 space-y-4 text-sm">
+    <section class="glass-card rounded-2xl border border-white/10 p-5 space-y-4 text-sm">
       <h3 class="font-semibold text-sky-300">Verifikasi Owner</h3>
       <div class="flex items-center gap-2"><span class="text-white/55">Status:</span> @include('payments._status', ['p' => $p])</div>
       @if ($p->diverifikasi_pada)

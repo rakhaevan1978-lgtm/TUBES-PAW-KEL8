@@ -5,7 +5,7 @@
 @section('content')
 @php
   $inp = 'rounded-xl bg-white/5 border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-sky-400';
-  $sel = 'rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400';
+  $sel = 'rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400';
   $statusBadge = [
     'antrian' => 'bg-amber-500/20 text-amber-200 border-amber-400/35',
     'dikerjakan' => 'bg-sky-500/20 text-sky-200 border-sky-400/35',
@@ -17,7 +17,7 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Tugas Saya</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">Tugas Saya</h1>
       <p class="text-sm text-white/65 mt-1">Daftar order yang ditugaskan kepada Anda beserta brief, referensi, deadline, dan pembaruan progres.</p>
     </div>
     @if(request()->hasAny(['q', 'status', 'tahap', 'layanan_id', 'bulan', 'sort']))
@@ -28,22 +28,22 @@
   </div>
 
   <!-- Ringkasan Tugas Desainer -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Total Tugas</div>
-      <div class="text-2xl font-semibold text-white mt-1">{{ $ringkasan['total'] }}</div>
+  <div class="glass-card rounded-2xl border border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+    <div class="p-5">
+      <div class="text-xs text-white/55">Total Tugas</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-white mt-1.5 tabular-nums">{{ $ringkasan['total'] }}</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Sedang Dikerjakan</div>
-      <div class="text-2xl font-semibold text-sky-300 mt-1">{{ $ringkasan['dikerjakan'] }}</div>
+    <div class="p-5">
+      <div class="text-xs text-white/55">Sedang Dikerjakan</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-sky-300 mt-1.5 tabular-nums">{{ $ringkasan['dikerjakan'] }}</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Perlu Revisi</div>
-      <div class="text-2xl font-semibold text-rose-300 mt-1">{{ $ringkasan['revisi'] }}</div>
+    <div class="p-5">
+      <div class="text-xs text-white/55">Perlu Revisi</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-rose-300 mt-1.5 tabular-nums">{{ $ringkasan['revisi'] }}</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 border border-white/10">
-      <div class="text-[11px] text-white/60">Selesai</div>
-      <div class="text-2xl font-semibold text-emerald-300 mt-1">{{ $ringkasan['selesai'] }}</div>
+    <div class="p-5">
+      <div class="text-xs text-white/55">Selesai</div>
+      <div class="text-2xl sm:text-3xl font-semibold text-emerald-300 mt-1.5 tabular-nums">{{ $ringkasan['selesai'] }}</div>
     </div>
   </div>
 
@@ -87,7 +87,7 @@
   <!-- Daftar Kartu Tugas Desainer -->
   <div class="space-y-4">
     @forelse($orders as $order)
-      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl border border-white/12 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Detail Brief, Referensi, & Deadline -->
         <div class="lg:col-span-2 space-y-3">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -177,11 +177,11 @@
             </div>
 
             <div>
-              <label class="block text-xs text-white/65 mb-1">Link Hasil (Opsional)</label>
+              <label class="block text-xs text-white/65 mb-1">Link Hasil (Wajib saat status Selesai)</label>
               <input type="url" name="link_hasil" value="{{ $order->link_hasil }}" placeholder="https://drive.google.com/..." class="{{ $inp }} w-full text-xs">
             </div>
 
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs font-semibold transition shadow-lg shadow-blue-500/20">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs font-semibold transition">
               Simpan Progres
             </button>
           </form>
@@ -192,7 +192,7 @@
         </div>
       </div>
     @empty
-      <div class="glass-card rounded-3xl p-10 border border-white/10 text-center text-white/55 text-sm">
+      <div class="glass-card rounded-2xl p-10 border border-white/10 text-center text-white/55 text-sm">
         Belum ada tugas yang ditugaskan kepada Anda.
       </div>
     @endforelse

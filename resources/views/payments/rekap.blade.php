@@ -10,11 +10,11 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Rekap &amp; Piutang Pembayaran</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Rekap &amp; Piutang Pembayaran</h1>
       <p class="text-sm text-white/65 mt-1">Rekap pembayaran masuk, piutang pengecualian, dan jumlah order per desainer.</p>
     </div>
     <form method="GET" action="{{ route('payments.rekap') }}" class="flex gap-2 self-start">
-      <select name="bulan" class="rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
+      <select name="bulan" class="rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
         @for ($i = 0; $i < 12; $i++)
           @php $m = now()->startOfMonth()->subMonths($i); @endphp
           <option value="{{ $m->format('Y-m') }}" @selected($bulan === $m->format('Y-m'))>{{ $m->locale('id')->translatedFormat('F Y') }}</option>
@@ -25,7 +25,7 @@
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-    <section class="glass-card rounded-3xl border border-white/10 overflow-hidden lg:col-span-2">
+    <section class="glass-card rounded-2xl border border-white/10 overflow-hidden lg:col-span-2">
       <div class="px-5 py-4 font-semibold text-sky-300 text-sm">Piutang Pengecualian</div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm">
@@ -55,7 +55,7 @@
       </div>
     </section>
 
-    <section class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+    <section class="glass-card rounded-2xl border border-white/10 overflow-hidden">
       <div class="px-5 py-4 font-semibold text-sky-300 text-sm">Jumlah Order per Desainer</div>
       <table class="w-full text-left text-xs sm:text-sm">
         <thead class="{{ $th }}"><tr><th class="px-5 py-3">Desainer</th><th class="px-5 text-right">Jumlah Order</th></tr></thead>
@@ -70,7 +70,7 @@
     </section>
   </div>
 
-  <section class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+  <section class="glass-card rounded-2xl border border-white/10 overflow-hidden">
     <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
       <div class="font-semibold text-sky-300 text-sm">Total Pembayaran Masuk per Bulan</div>
       <div class="text-sm text-white/75">Bulan {{ $bulan }}: <span class="font-semibold text-emerald-300">{{ $rp($totalBulanIni) }}</span></div>

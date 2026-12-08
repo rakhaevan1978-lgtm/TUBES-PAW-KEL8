@@ -4,7 +4,7 @@
 
 @section('content')
 <main class="flex-1 w-full max-w-lg mx-auto px-5 py-20 flex items-center">
-  <div class="w-full glass-card rounded-3xl p-8 border border-white/15 text-center space-y-5">
+  <div class="w-full glass-card rounded-2xl p-8 border border-white/15 text-center space-y-5">
     <div class="text-5xl font-bold text-[#1d8ff2]">403</div>
     <h1 class="text-2xl font-semibold">Akses Ditolak</h1>
     <p class="text-sm text-white/70">Role akun kamu tidak memiliki izin untuk membuka halaman ini.</p>

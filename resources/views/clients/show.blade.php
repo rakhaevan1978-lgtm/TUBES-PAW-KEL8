@@ -17,7 +17,7 @@
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
       <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">Profil &amp; Riwayat Order Klien</span>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">{{ $client->nama }}</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">{{ $client->nama }}</h1>
       <p class="text-sm text-white/65 mt-1 font-mono">{{ $client->nomor_whatsapp }} @if($client->email) · {{ $client->email }} @endif</p>
     </div>
 
@@ -51,7 +51,7 @@
     </div>
   </div>
 
-  <div class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+  <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
     <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
       <h2 class="text-base font-semibold text-white">Riwayat Order Klien</h2>
     </div>

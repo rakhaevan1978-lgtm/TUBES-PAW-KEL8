@@ -6,11 +6,10 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] text-sky-300 mb-2">Peran 1 · Evan (KF-15 · Aktif)</span>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Kelola Pengguna &amp; Desainer</h1>
+      <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em]">Kelola Pengguna &amp; Desainer</h1>
       <p class="text-sm text-white/65 mt-1">Kelola akun Owner dan Desainer beserta spesialisasi gaya desain dan status keaktifan.</p>
     </div>
-    <a href="{{ route('users.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-500/20 self-start">
+    <a href="{{ route('users.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition self-start">
       + Tambah Desainer
     </a>
   </div>
@@ -19,13 +18,13 @@
   <form method="GET" action="{{ route('users.index') }}" class="glass-card rounded-2xl p-4 border border-white/10 grid grid-cols-1 sm:grid-cols-4 gap-3">
     <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, email, atau spesialisasi..."
       class="sm:col-span-2 rounded-xl bg-white/5 border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-sky-400" />
-    <select name="role" class="rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+    <select name="role" class="rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
       <option value="all" @selected($role === 'all')>Semua Role</option>
       <option value="owner" @selected($role === 'owner')>Owner</option>
       <option value="desainer" @selected($role === 'desainer')>Desainer</option>
     </select>
     <div class="flex gap-2">
-      <select name="status" class="flex-1 rounded-xl bg-[#0a1328] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
+      <select name="status" class="flex-1 rounded-xl bg-[#071126] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400">
         <option value="all" @selected($status === 'all')>Semua Status</option>
         <option value="aktif" @selected($status === 'aktif')>Aktif</option>
         <option value="nonaktif" @selected($status === 'nonaktif')>Nonaktif</option>
@@ -35,7 +34,7 @@
   </form>
 
   <!-- Users Table -->
-  <div class="glass-card rounded-3xl border border-white/10 overflow-hidden">
+  <div class="glass-card rounded-2xl border border-white/12 overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs sm:text-sm">
         <thead class="bg-white/5 border-b border-white/10 text-[11px] uppercase tracking-wider text-white/60">
@@ -67,7 +66,7 @@
                 @if($u->isOwner())
                   <span class="text-white/45">Koordinator Studio</span>
                 @elseif(!$hasOrdersTable)
-                  <span class="text-white/45 italic">Menunggu tabel orders (Peran 2/3)</span>
+                  <span class="text-white/45 italic">Belum ada data order</span>
                 @else
                   <span class="text-sky-300 font-medium">{{ $u->active_orders_count ?? 0 }} aktif</span>
                   <span class="text-white/35 mx-1">·</span>

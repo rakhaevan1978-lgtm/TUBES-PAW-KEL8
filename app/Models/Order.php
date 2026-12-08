@@ -165,14 +165,24 @@ class Order extends Model
             return 'Order hanya dapat ditandai Selesai apabila tahap pengerjaan sudah mencapai Final File.';
         }
 
+        $finalLinkHasil = $linkHasil !== null
+            ? trim($linkHasil)
+            : trim((string) ($this->link_hasil ?? ''));
+
+        if ($newStatus === self::STATUS_SELESAI && $finalLinkHasil === '') {
+            return 'Order hanya dapat ditandai Selesai apabila tautan hasil (Google Drive) sudah diisi.';
+        }
+
         $payload = [
             'status' => $newStatus,
             'tahap' => $finalTahap,
-            'selesai_pada' => $newStatus === self::STATUS_SELESAI ? ($this->selesai_pada ?? now()) : null,
+            'selesai_pada' => $newStatus === self::STATUS_SELESAI
+                ? ($this->status === self::STATUS_SELESAI && $this->selesai_pada ? $this->selesai_pada : now())
+                : null,
         ];
 
         if ($linkHasil !== null) {
-            $payload['link_hasil'] = $linkHasil !== '' ? $linkHasil : null;
+            $payload['link_hasil'] = $finalLinkHasil !== '' ? $finalLinkHasil : null;
         }
 
         $this->update($payload);

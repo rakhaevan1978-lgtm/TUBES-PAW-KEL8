@@ -17,7 +17,7 @@
         Pilih layanan desain, lengkapi brief proyek Anda tanpa perlu login, dan dapatkan Order ID otomatis untuk pelacakan.
       </p>
     </div>
-    <div class="flex items-center gap-2 self-start">
+    <div class="flex items-center gap-2 self-start sm:self-end shrink-0">
       <a href="{{ route('public.track') }}" class="px-4 py-2 rounded-full glass-pill text-xs font-medium text-white/85 hover:text-white hover:bg-white/15 transition">
         Track Order
       </a>
@@ -71,7 +71,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a href="{{ route('public.track') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-600/25">
+        <a href="{{ route('public.track') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs sm:text-sm font-semibold transition">
           <i data-lucide="radar" class="w-4 h-4"></i>
           <span>Lacak Status Order</span>
         </a>
@@ -208,8 +208,8 @@
         </div>
 
         <div>
-          <label for="warna_tema" class="block text-xs sm:text-sm font-medium text-white/80 mb-2">Warna Tema <span class="text-white/40 font-normal">(Opsional)</span></label>
-          <input type="text" id="warna_tema" name="warna_tema" value="{{ old('warna_tema') }}" placeholder="Contoh: Biru Cobalt, Hitam, Putih"
+          <label for="warna_tema" class="block text-xs sm:text-sm font-medium text-white/80 mb-2">Warna Tema <span class="text-rose-400">*</span></label>
+          <input type="text" id="warna_tema" name="warna_tema" value="{{ old('warna_tema') }}" placeholder="Contoh: Biru Cobalt, Hitam, Putih" required
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2] transition" />
           @error('warna_tema') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
@@ -222,26 +222,25 @@
         </div>
 
         <div class="sm:col-span-2">
-          <label for="referensi" class="block text-xs sm:text-sm font-medium text-white/80 mb-2">Tautan Referensi Desain <span class="text-white/40 font-normal">(Opsional · Link Pinterest / Google Drive / Behance)</span></label>
+          <label for="referensi" class="block text-xs sm:text-sm font-medium text-white/80 mb-2">Tautan Referensi Desain <span class="text-white/40 font-normal">(Opsional · Sangat disarankan jika ada link Pinterest / Google Drive / Behance)</span></label>
           <input type="url" id="referensi" name="referensi" value="{{ old('referensi') }}" placeholder="https://drive.google.com/..."
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2] transition" />
           @error('referensi') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
 
         <div class="sm:col-span-2">
-          <label for="catatan" class="block text-xs sm:text-sm font-medium text-white/80 mb-2">Catatan Konsep &amp; Detail Brief <span class="text-white/40 font-normal">(Opsional)</span></label>
-          <textarea id="catatan" name="catatan" rows="4" placeholder="Jelaskan konsep, gaya visual, elemen wajib, atau ukuran file yang dibutuhkan..."
+          <label for="catatan" class="block text-xs sm:text-sm font-medium text-white/80 mb-2">Catatan Konsep & Detail Brief <span class="text-rose-400">*</span></label>
+          <textarea id="catatan" name="catatan" rows="4" minlength="10" required placeholder="Jelaskan konsep, gaya visual, elemen wajib, atau ukuran file yang dibutuhkan..."
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2] transition">{{ old('catatan') }}</textarea>
           @error('catatan') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
-      </div>
 
       <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p class="text-xs text-white/55">
           Order yang dikirim akan berstatus <span class="text-amber-300 font-medium">Menunggu Pembayaran</span> hingga diverifikasi oleh Owner.
         </p>
         <button type="submit" @disabled($services->isEmpty())
-          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition">
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition shrink-0 whitespace-nowrap">
           <i data-lucide="send" class="w-4 h-4"></i>
           <span>Kirim Order Sekarang</span>
         </button>
