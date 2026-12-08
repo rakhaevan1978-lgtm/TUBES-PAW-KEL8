@@ -66,6 +66,7 @@ class Order extends Model
         'status',
         'tahap',
         'link_hasil',
+        'link_preview',
         'dibuat_oleh',
         'selesai_pada',
     ];
@@ -126,11 +127,11 @@ class Order extends Model
     }
 
     /**
-     * Validate and apply status/tahap/link_hasil transition rules.
+     * Validate and apply status/tahap/link_hasil/link_preview transition rules.
      *
      * @return string|null Error message when transition is invalid, or null on success.
      */
-    public function applyProgressUpdate(string $newStatus, ?string $newTahap, ?string $linkHasil = null): ?string
+    public function applyProgressUpdate(string $newStatus, ?string $newTahap, ?string $linkHasil = null, ?string $linkPreview = null): ?string
     {
         $normalizedTahap = $newTahap !== '' ? $newTahap : null;
 
@@ -183,6 +184,11 @@ class Order extends Model
 
         if ($linkHasil !== null) {
             $payload['link_hasil'] = $finalLinkHasil !== '' ? $finalLinkHasil : null;
+        }
+
+        if ($linkPreview !== null) {
+            $finalLinkPreview = trim($linkPreview);
+            $payload['link_preview'] = $finalLinkPreview !== '' ? $finalLinkPreview : null;
         }
 
         $this->update($payload);

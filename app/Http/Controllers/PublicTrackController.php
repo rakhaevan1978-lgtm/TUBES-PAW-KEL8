@@ -79,12 +79,41 @@ class PublicTrackController extends Controller
                 ->withErrors($validator);
         }
 
-        // Pengecekan ketat agar nilai tahap_saat_ini pasti sesuai ENUM tabel revisi
+        // Pengecekan status & tahap agar revisi hanya dikirim saat pengerjaan/revisi (dengan pratinjau) atau masa garansi selesai
+        if (!in_array($order->status, [Order::STATUS_DIKERJAKAN, Order::STATUS_REVISI, Order::STATUS_SELESAI], true)) {
+            return view('public.track', compact('order'))
+                ->withErrors([
+                    'revisi_error' => 'Revisi hanya dapat dikirim saat order sedang dikerjakan, direvisi, atau dalam masa garansi selesai.'
+                ]);
+        }
+
+        if ($order->status === Order::STATUS_SELESAI) {
+            $batasGaransi = $order->selesai_pada?->copy()->addDays(7);
+            if (!$batasGaransi || $batasGaransi->isPast()) {
+                return view('public.track', compact('order'))
+                    ->withErrors([
+                        'revisi_error' => 'Masa garansi revisi akhir (7 hari sejak order selesai) telah berakhir.'
+                    ]);
+            }
+        }
+
         if (!in_array($order->tahap, ['sketsa', 'finishing', 'final_file'], true)) {
             return view('public.track', compact('order'))
                 ->withErrors([
                     'revisi_error' => 'Revisi hanya dapat dikirim jika tahap pengerjaan order sudah berjalan.'
                 ]);
+        }
+
+        if (in_array($order->status, [Order::STATUS_DIKERJAKAN, Order::STATUS_REVISI], true)) {
+            $adaPratinjau = !empty(trim((string) ($order->link_preview ?? '')))
+                || ($order->tahap === Order::TAHAP_FINAL_FILE && !empty(trim((string) ($order->link_hasil ?? ''))));
+
+            if (!$adaPratinjau) {
+                return view('public.track', compact('order'))
+                    ->withErrors([
+                        'revisi_error' => 'Revisi belum dapat dikirim karena tautan pratinjau desain belum tersedia.'
+                    ]);
+            }
         }
 
         $validated = $validator->validated();
