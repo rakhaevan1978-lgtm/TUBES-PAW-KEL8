@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', fn () => view('home'))->name('home');
 
 // Halaman Publik Klien (Tanpa Login) — Wadah Peran 2 (Raditya) & Peran 5 (Toha)
-Route::get('/order', fn () => view('public.order'))->name('public.order');
 Route::get('/track', [PublicTrackController::class, 'index'])->name('public.track');
 Route::post('/track', [PublicTrackController::class, 'search'])->name('public.track.search');
 Route::post('/track/{kode_order}/revisi', [PublicTrackController::class, 'storeRevisi'])->name('public.track.revisi');
