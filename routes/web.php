@@ -67,3 +67,4 @@ Route::middleware(['auth', 'role:desainer'])->group(function () {
 
 require __DIR__.'/payments.php';
 require __DIR__.'/dashboard.php';
+require __DIR__.'/orders.php';

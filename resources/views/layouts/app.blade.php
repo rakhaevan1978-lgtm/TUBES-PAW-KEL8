@@ -128,6 +128,7 @@ body { font-family: 'Inter', system-ui, sans-serif; }
         @if($isOwner)
           <a href="{{ route('dashboard.owner') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('dashboard.owner') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
           <a href="{{ route('orders.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('orders.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Data Order</a>
+          <a href="{{ route('services.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('services.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Layanan</a>
           <a href="{{ route('assignments.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('assignments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Penugasan</a>
           <a href="{{ route('payments.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('payments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Pembayaran</a>
           <a href="{{ route('owner.revisions') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('owner.revisions') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Revisi Klien</a>
