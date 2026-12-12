@@ -144,6 +144,37 @@ class PembayaranController extends Controller
         return back()->with('success', 'Pembayaran ditandai ' . ($r->keputusan === 'lunas' ? 'lunas.' : 'ditahan.'));
     }
 
+    // Hapus catatan pembayaran (hanya Owner, lewat middleware role pada route)
+    public function destroy(Pembayaran $pembayaran)
+    {
+        $order = $pembayaran->order;
+        $kode = $pembayaran->kode_order ?? ('#' . $pembayaran->order_id);
+
+        // Pembayaran "sah" = lunas atau pengecualian; itulah dasar order boleh masuk antrian
+        $sah = $pembayaran->status === 'lunas' || $pembayaran->is_pengecualian;
+        $sahLain = Pembayaran::where('order_id', $pembayaran->order_id)
+            ->where('id', '!=', $pembayaran->id)
+            ->where(fn ($q) => $q->where('status', 'lunas')->orWhere('is_pengecualian', true))
+            ->exists();
+
+        // Order yang sudah dikerjakan tidak boleh kehilangan dasar pembayarannya
+        if ($sah && ! $sahLain && $order
+            && ! in_array($order->status, [Pembayaran::ORDER_MENUNGGU_BAYAR, Pembayaran::ORDER_ANTRIAN], true)) {
+            return back()->with('error', "Pembayaran order {$kode} tidak bisa dihapus karena order sudah berstatus "
+                . str_replace('_', ' ', $order->status) . '.');
+        }
+
+        DB::transaction(function () use ($pembayaran, $order, $sah, $sahLain) {
+            $pembayaran->delete();
+            // Jika yang dihapus satu-satunya dasar pembayaran, order kembali menunggu pembayaran
+            if ($sah && ! $sahLain && $order && $order->status === Pembayaran::ORDER_ANTRIAN) {
+                $order->update(['status' => Pembayaran::ORDER_MENUNGGU_BAYAR]);
+            }
+        });
+
+        return redirect()->route('payments.index')->with('success', "Pembayaran order {$kode} berhasil dihapus.");
+    }
+
     public function rekap(Request $r)
     {
         $bulan = preg_match('/^\d{4}-\d{2}$/', (string) $r->query('bulan')) ? $r->query('bulan') : now()->format('Y-m');

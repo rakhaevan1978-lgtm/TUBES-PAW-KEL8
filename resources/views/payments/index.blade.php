@@ -107,6 +107,12 @@
                 @else
                   <a href="{{ route('payments.show', $p) }}" class="px-3 py-1.5 rounded-full glass-pill text-white/85 text-[11px] font-semibold">Detail</a>
                 @endif
+                <form method="POST" action="{{ route('payments.destroy', $p) }}" class="inline"
+                      onsubmit="return confirm('Hapus pembayaran {{ $p->kode_order ?? '#'.$p->order_id }} sebesar Rp {{ number_format($p->nominal_diterima, 0, ',', '.') }}? Tindakan ini tidak bisa dibatalkan.')">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="ml-1 px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 text-[11px] font-semibold transition">Hapus</button>
+                </form>
               </td>
             </tr>
           @empty
