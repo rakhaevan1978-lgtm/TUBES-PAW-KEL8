@@ -12,4 +12,5 @@ Route::middleware(['auth', 'role:owner'])->prefix('owner/pembayaran')->name('pay
     Route::get('/rekap', [PembayaranController::class, 'rekap'])->name('rekap');
     Route::get('/{pembayaran}', [PembayaranController::class, 'show'])->name('show');
     Route::post('/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('verifikasi');
+    Route::delete('/{pembayaran}', [PembayaranController::class, 'destroy'])->name('destroy');
 });
