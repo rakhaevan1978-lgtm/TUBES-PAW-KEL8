@@ -99,20 +99,22 @@
               <td class="px-4 py-3.5 text-right">{{ number_format($p->nominal_diterima, 0, ',', '.') }}</td>
               <td class="px-4 py-3.5">{{ \App\Models\Pembayaran::METODE[$p->metode] ?? '—' }}</td>
               <td class="px-4 py-3.5">@include('payments._status', ['p' => $p])</td>
-              <td class="px-4 py-3.5 text-right">
-                @if (in_array($p->status, ['menunggu_verifikasi', 'ditahan']) && ! $p->is_pengecualian)
-                  <a href="{{ route('payments.show', $p) }}" class="px-3 py-1.5 rounded-full bg-[#1d8ff2]/80 hover:bg-[#1d8ff2] text-white text-[11px] font-semibold transition">Verifikasi</a>
-                @elseif ($p->status === 'belum_bayar' && ! $p->is_pengecualian)
-                  <a href="{{ route('payments.create', ['order_id' => $p->order_id]) }}" class="px-3 py-1.5 rounded-full glass-pill text-white/85 text-[11px] font-semibold">Catat</a>
-                @else
-                  <a href="{{ route('payments.show', $p) }}" class="px-3 py-1.5 rounded-full glass-pill text-white/85 text-[11px] font-semibold">Detail</a>
-                @endif
-                <form method="POST" action="{{ route('payments.destroy', $p) }}" class="inline"
-                      onsubmit="return confirm('Hapus pembayaran {{ $p->kode_order ?? '#'.$p->order_id }} sebesar Rp {{ number_format($p->nominal_diterima, 0, ',', '.') }}? Tindakan ini tidak bisa dibatalkan.')">
-                  @csrf
-                  @method('DELETE')
-                  <button type="submit" class="ml-1 px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 text-[11px] font-semibold transition">Hapus</button>
-                </form>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1.5">
+                  @if (in_array($p->status, ['menunggu_verifikasi', 'ditahan']) && ! $p->is_pengecualian)
+                    <a href="{{ route('payments.show', $p) }}" class="px-3 py-1.5 rounded-full bg-[#1d8ff2]/80 hover:bg-[#1d8ff2] text-white text-[11px] font-semibold transition">Verifikasi</a>
+                  @elseif ($p->status === 'belum_bayar' && ! $p->is_pengecualian)
+                    <a href="{{ route('payments.create', ['order_id' => $p->order_id]) }}" class="px-3 py-1.5 rounded-full glass-pill text-white/85 text-[11px] font-semibold">Catat</a>
+                  @else
+                    <a href="{{ route('payments.show', $p) }}" class="px-3 py-1.5 rounded-full glass-pill text-white/85 text-[11px] font-semibold">Detail</a>
+                  @endif
+                  <form method="POST" action="{{ route('payments.destroy', $p) }}" class="inline"
+                        onsubmit="return confirm('Hapus pembayaran {{ $p->kode_order ?? '#'.$p->order_id }} sebesar Rp {{ number_format($p->nominal_diterima, 0, ',', '.') }}? Tindakan ini tidak bisa dibatalkan.')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="ml-1 px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 text-[11px] font-semibold transition">Hapus</button>
+                  </form>
+                </div>
               </td>
             </tr>
           @empty
