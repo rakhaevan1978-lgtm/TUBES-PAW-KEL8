@@ -471,7 +471,7 @@
   function updateTestiDots() {
     const dotsEl = $('testi-dots');
     if (!dotsEl) return;
-    dotsEl.innerHTML = TESTIMONIALS.map((_, idx) => `f
+    dotsEl.innerHTML = TESTIMONIALS.map((_, idx) => `
       <button type="button" data-testi-dot="${idx}" aria-label="Slide ${idx + 1}"
         class="h-2 rounded-full transition-all duration-300 ${idx === activeTestiIdx ? 'w-7 bg-[#1d8ff2]' : 'w-2 bg-white/25 hover:bg-white/45'}"></button>
     `).join('');

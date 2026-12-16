@@ -4,17 +4,17 @@ namespace Database\Seeders;
 
 use App\Models\Client;
 use App\Models\Order;
-use App\Models\Pembayaran;
 use App\Models\Service;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class OrderSeeder extends Seeder
 {
     public function run(): void
     {
-        $clients = Client::orderBy('id')->get();
-        $services = Service::orderBy('id')->get();
+        $clients = Client::orderBy('id')->get()->values();
+        $services = Service::orderBy('id')->get()->keyBy('nama_layanan');
 
         if ($clients->isEmpty() || $services->isEmpty()) {
             $this->command->warn('Data Client atau Service belum tersedia. OrderSeeder dilewati.');
@@ -22,28 +22,349 @@ class OrderSeeder extends Seeder
         }
 
         $owner = User::where('role', User::ROLE_OWNER)->first();
-        $desainers = User::where('role', User::ROLE_DESAINER)->where('is_active', true)->pluck('id')->all();
-        $desainerA = $desainers[0] ?? null;
-        $desainerB = $desainers[1] ?? $desainerA;
+        $ael = User::where('email', 'ael@envystudio.id')->first();
+        $farhan = User::where('email', 'farhan@envystudio.id')->first();
+
+        $now = Carbon::now('Asia/Jakarta');
+        $ymNow = $now->format('Ym');
+        $ymPrev = $now->copy()->subMonth()->format('Ym');
+        $prevMonthDate = $now->copy()->subMonth()->endOfMonth()->setTime(15, 0);
 
         $orders = [
-            ['kode_order' => 'ORD-202612-001', 'client_idx' => 0, 'service_idx' => 0, 'desainer_id' => null, 'judul' => 'Desain Identitas Brand', 'subjudul' => 'Konsep visual untuk bisnis baru', 'warna_tema' => 'Biru dan putih', 'referensi' => 'https://www.behance.net/', 'deadline_days' => 7, 'catatan' => 'Contoh data order untuk pengujian alur awal.', 'harga_final' => null, 'status' => Order::STATUS_MENUNGGU_PEMBAYARAN, 'tahap' => null, 'link_hasil' => null, 'dibuat_oleh' => null, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-002', 'client_idx' => 1, 'service_idx' => 1, 'desainer_id' => null, 'judul' => 'Poster Turnamen Campus Cup', 'subjudul' => 'Total Prize Pool 10 Juta', 'warna_tema' => 'Biru Cobalt & Neon Cyan', 'referensi' => 'https://www.pinterest.com/', 'deadline_days' => 5, 'catatan' => 'Sertakan slot logo sponsor di bagian bawah.', 'harga_final' => 100000, 'status' => Order::STATUS_MENUNGGU_PEMBAYARAN, 'tahap' => null, 'link_hasil' => null, 'dibuat_oleh' => null, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-003', 'client_idx' => 2, 'service_idx' => 2, 'desainer_id' => null, 'judul' => 'Banner Grand Final Season 4', 'subjudul' => 'Live on YouTube & Twitch', 'warna_tema' => 'Hitam & Emas', 'referensi' => null, 'deadline_days' => 4, 'catatan' => 'Ukuran 1920x1080 dan 1080x1080.', 'harga_final' => 120000, 'status' => Order::STATUS_ANTRIAN, 'tahap' => null, 'link_hasil' => null, 'dibuat_oleh' => $owner?->id, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-004', 'client_idx' => 3, 'service_idx' => 0, 'desainer_id' => $desainerA, 'judul' => 'Logo Maskot Garuda V2', 'subjudul' => 'Rebranding Tim Utama', 'warna_tema' => 'Merah Marun & Emas', 'referensi' => 'https://dribbble.com/', 'deadline_days' => 6, 'catatan' => 'Gaya agresif dan modern.', 'harga_final' => 175000, 'status' => Order::STATUS_ANTRIAN, 'tahap' => null, 'link_hasil' => null, 'dibuat_oleh' => null, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-005', 'client_idx' => 4, 'service_idx' => 3, 'desainer_id' => $desainerA, 'judul' => 'Overlay Stream Nadia', 'subjudul' => 'Cozy Cyber Theme', 'warna_tema' => 'Ungu Pastel & Biru Elektrik', 'referensi' => null, 'deadline_days' => 5, 'catatan' => 'Butuh frame webcam 16:9 dan chat box transparan.', 'harga_final' => 200000, 'status' => Order::STATUS_DIKERJAKAN, 'tahap' => Order::TAHAP_SKETSA, 'link_hasil' => null, 'dibuat_oleh' => null, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-006', 'client_idx' => 5, 'service_idx' => 1, 'desainer_id' => $desainerB, 'judul' => 'Poster Open Qualifier MLBB', 'subjudul' => 'Registrasi Dibuka Sekarang', 'warna_tema' => 'Biru Tua & Putih', 'referensi' => null, 'deadline_days' => 3, 'catatan' => 'Cantumkan QR pendaftaran dan kontak panitia.', 'harga_final' => 100000, 'status' => Order::STATUS_DIKERJAKAN, 'tahap' => Order::TAHAP_FINISHING, 'link_hasil' => null, 'dibuat_oleh' => $owner?->id, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-007', 'client_idx' => 6, 'service_idx' => 5, 'desainer_id' => $desainerB, 'judul' => 'Thumbnail Road to Mythic Ep 12', 'subjudul' => 'Highlight Solo Rank', 'warna_tema' => 'Kuning Terang & Hitam', 'referensi' => null, 'deadline_days' => 2, 'catatan' => 'Teks besar dan ekspresi hero menonjol.', 'harga_final' => 65000, 'status' => Order::STATUS_DIKERJAKAN, 'tahap' => Order::TAHAP_FINAL_FILE, 'link_hasil' => null, 'dibuat_oleh' => null, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-008', 'client_idx' => 7, 'service_idx' => 4, 'desainer_id' => $desainerA, 'judul' => 'Jersey Tim Nusantara FC', 'subjudul' => 'Home & Away Kit 2026', 'warna_tema' => 'Putih & Biru Navy', 'referensi' => 'https://www.behance.net/', 'deadline_days' => 4, 'catatan' => 'Motif batik modern tipis di bagian lengan.', 'harga_final' => 180000, 'status' => Order::STATUS_REVISI, 'tahap' => Order::TAHAP_FINISHING, 'link_hasil' => null, 'dibuat_oleh' => $owner?->id, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-009', 'client_idx' => 0, 'service_idx' => 2, 'desainer_id' => $desainerB, 'judul' => 'Banner Booth Expo Gaming', 'subjudul' => 'Envy Partner Showcase', 'warna_tema' => 'Hitam & Biru Neon', 'referensi' => null, 'deadline_days' => 5, 'catatan' => 'Order repeat dari klien Andi Pratama.', 'harga_final' => 115000, 'status' => Order::STATUS_REVISI, 'tahap' => Order::TAHAP_SKETSA, 'link_hasil' => null, 'dibuat_oleh' => $owner?->id, 'selesai_pada' => null],
-            ['kode_order' => 'ORD-202612-010', 'client_idx' => 3, 'service_idx' => 4, 'desainer_id' => $desainerA, 'judul' => 'Jersey Pro Garuda Academy', 'subjudul' => 'Official Academy Uniform', 'warna_tema' => 'Hitam & Merah', 'referensi' => null, 'deadline_days' => -2, 'catatan' => 'Sudah disetujui untuk produksi.', 'harga_final' => 180000, 'status' => Order::STATUS_SELESAI, 'tahap' => Order::TAHAP_FINAL_FILE, 'link_hasil' => 'https://drive.google.com/drive/folders/envy-sample-010', 'dibuat_oleh' => null, 'selesai_pada' => now()->subDays(1)],
-            ['kode_order' => 'ORD-202612-011', 'client_idx' => 4, 'service_idx' => 5, 'desainer_id' => $desainerB, 'judul' => 'Thumbnail Valorant Ace Clutch', 'subjudul' => 'Best Moments Compilation', 'warna_tema' => 'Merah & Cyan', 'referensi' => null, 'deadline_days' => -1, 'catatan' => 'Format PNG 1280x720.', 'harga_final' => 65000, 'status' => Order::STATUS_SELESAI, 'tahap' => Order::TAHAP_FINAL_FILE, 'link_hasil' => 'https://drive.google.com/drive/folders/envy-sample-011', 'dibuat_oleh' => null, 'selesai_pada' => now()->subDays(2)],
-            ['kode_order' => 'ORD-202612-012', 'client_idx' => 5, 'service_idx' => 1, 'desainer_id' => $desainerA, 'judul' => 'Poster Matchday Semifinal', 'subjudul' => 'BO5 Championship', 'warna_tema' => 'Biru & Perak', 'referensi' => null, 'deadline_days' => 2, 'catatan' => 'Gunakan foto roster kedua tim.', 'harga_final' => 100000, 'status' => Order::STATUS_DIKERJAKAN, 'tahap' => Order::TAHAP_SKETSA, 'link_hasil' => null, 'dibuat_oleh' => null, 'selesai_pada' => null],
+            // --- 3 MENUNGGU PEMBAYARAN ---
+            [
+                'kode_order' => "ORD-{$ymNow}-001",
+                'client_idx' => 0,
+                'service_name' => 'Logo Esports',
+                'desainer_id' => null,
+                'judul' => 'Logo Tim Vortex Valo',
+                'subjudul' => 'Rebranding Roster 2026',
+                'warna_tema' => 'Biru Cobalt & Putih',
+                'referensi' => 'https://www.behance.net/',
+                'deadline' => $now->copy()->addDays(5)->toDateString(),
+                'catatan' => 'Gaya tajam dan modern untuk profil VCT Challengers.',
+                'harga_final' => null,
+                'status' => Order::STATUS_MENUNGGU_PEMBAYARAN,
+                'tahap' => null,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(1),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-002",
+                'client_idx' => 1,
+                'service_name' => 'Overlay Streaming',
+                'desainer_id' => null,
+                'judul' => 'Overlay Cozy Cyber Nayla',
+                'subjudul' => 'Twitch & OBS Full Pack',
+                'warna_tema' => 'Ungu Pastel & Neon Cyan',
+                'referensi' => 'https://www.pinterest.com/',
+                'deadline' => $now->copy()->addDays(3)->toDateString(),
+                'catatan' => 'Sertakan scene Starting, BRB, dan chat box transparan.',
+                'harga_final' => 250000,
+                'status' => Order::STATUS_MENUNGGU_PEMBAYARAN,
+                'tahap' => null,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(1),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-003",
+                'client_idx' => 5,
+                'service_name' => 'Mascot Emote',
+                'desainer_id' => null,
+                'judul' => 'Chibi Emote Pack Chika',
+                'subjudul' => '5 Ekspresi Discord & Twitch',
+                'warna_tema' => 'Pink Pastel & Putih',
+                'referensi' => 'https://dribbble.com/',
+                'deadline' => $now->copy()->addDays(6)->toDateString(),
+                'catatan' => 'Ekspresi: hype, sad, comfy, GG, dan lurk.',
+                'harga_final' => 325000,
+                'status' => Order::STATUS_MENUNGGU_PEMBAYARAN,
+                'tahap' => null,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(2),
+            ],
+
+            // --- 3 ANTRIAN (1 belum ditugaskan, 1 pengecualian langganan belum lunas) ---
+            [
+                'kode_order' => "ORD-{$ymNow}-004",
+                'client_idx' => 3,
+                'service_name' => 'Poster Esports',
+                'desainer_id' => null, // 1 belum ditugaskan
+                'judul' => 'Poster Open Qualifier MLBB',
+                'subjudul' => 'Prize Pool 15 Juta',
+                'warna_tema' => 'Biru Tua & Emas',
+                'referensi' => null,
+                'deadline' => $now->copy()->addDays(2)->toDateString(),
+                'catatan' => 'Tambahkan slot QR pendaftaran dan logo sponsor di bawah.',
+                'harga_final' => 75000,
+                'status' => Order::STATUS_ANTRIAN,
+                'tahap' => null,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(2),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-005",
+                'client_idx' => 7,
+                'service_name' => 'Banner Website',
+                'desainer_id' => $ael?->id,
+                'judul' => 'Banner Grand Final Campus Cup',
+                'subjudul' => 'Live on YouTube Gaming',
+                'warna_tema' => 'Hitam & Biru Elektrik',
+                'referensi' => null,
+                'deadline' => $now->copy()->addDays(3)->toDateString(),
+                'catatan' => 'Ukuran 1920x600 untuk hero website turnamen.',
+                'harga_final' => 75000,
+                'status' => Order::STATUS_ANTRIAN,
+                'tahap' => null,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(2),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-006",
+                'client_idx' => 2, // Kevan Pratama (Klien langganan)
+                'service_name' => 'Logo Monogram',
+                'desainer_id' => $farhan?->id,
+                'judul' => 'Monogram Vortex Academy',
+                'subjudul' => 'Sub-Brand Minimalis',
+                'warna_tema' => 'Hitam & Perak',
+                'referensi' => 'https://www.behance.net/',
+                'deadline' => $now->copy()->addDays(4)->toDateString(),
+                'catatan' => 'Inisial VA elegan untuk badge jersey academy.',
+                'harga_final' => 175000,
+                'status' => Order::STATUS_ANTRIAN,
+                'tahap' => null,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(2),
+            ],
+
+            // --- 5 DIKERJAKAN (tahap sketsa, finishing, final_file) ---
+            [
+                'kode_order' => "ORD-{$ymNow}-007",
+                'client_idx' => 6,
+                'service_name' => 'Jersey Design',
+                'desainer_id' => $ael?->id,
+                'judul' => 'Jersey Pro Kazu Esports',
+                'subjudul' => 'Season 5 Official Kit',
+                'warna_tema' => 'Putih & Biru Navy',
+                'referensi' => 'https://dribbble.com/',
+                'deadline' => $now->copy()->addDays(1)->toDateString(),
+                'catatan' => 'Motif geometris tipis di bagian lengan dan kerah V-neck.',
+                'harga_final' => 100000,
+                'status' => Order::STATUS_DIKERJAKAN,
+                'tahap' => Order::TAHAP_SKETSA,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(3),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-008",
+                'client_idx' => 4,
+                'service_name' => 'Thumbnail Gaming',
+                'desainer_id' => $farhan?->id,
+                'judul' => 'Thumbnail Radiant Climb Ep 8',
+                'subjudul' => 'Solo Queue Highlight',
+                'warna_tema' => 'Kuning Terang & Hitam',
+                'referensi' => null,
+                'deadline' => $now->copy()->addDays(2)->toDateString(),
+                'catatan' => 'Teks besar 3 kata dan ekspresi agent menonjol.',
+                'harga_final' => 75000,
+                'status' => Order::STATUS_DIKERJAKAN,
+                'tahap' => Order::TAHAP_SKETSA,
+                'link_preview' => null,
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(3),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-009",
+                'client_idx' => 1,
+                'service_name' => 'Mascot Emote',
+                'desainer_id' => $ael?->id,
+                'judul' => 'Mascot Cat Emote Nayla',
+                'subjudul' => 'Bundle 5 Ekspresi',
+                'warna_tema' => 'Biru Neon & Putih',
+                'referensi' => null,
+                'deadline' => $now->copy()->addDays(3)->toDateString(),
+                'catatan' => 'Pastikan garis tebal agar tetap jelas di ukuran kecil.',
+                'harga_final' => 325000,
+                'status' => Order::STATUS_DIKERJAKAN,
+                'tahap' => Order::TAHAP_FINISHING,
+                'link_preview' => 'https://drive.google.com/drive/folders/preview-emote-nayla',
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(4),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-010",
+                'client_idx' => 3,
+                'service_name' => 'Poster Esports',
+                'desainer_id' => $farhan?->id,
+                'judul' => 'Poster Matchday Semifinal BO5',
+                'subjudul' => 'Vortex vs Kazu Esports',
+                'warna_tema' => 'Merah Crimson & Biru Gelap',
+                'referensi' => null,
+                'deadline' => $now->copy()->subDays(1)->toDateString(),
+                'catatan' => 'Gunakan foto roster kedua tim dengan efek glow.',
+                'harga_final' => 85000,
+                'status' => Order::STATUS_DIKERJAKAN,
+                'tahap' => Order::TAHAP_FINISHING,
+                'link_preview' => 'https://drive.google.com/drive/folders/preview-matchday-bo5',
+                'link_hasil' => null,
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(5),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-011",
+                'client_idx' => 0,
+                'service_name' => 'Banner Website',
+                'desainer_id' => $ael?->id,
+                'judul' => 'Banner Showcase Merch Vortex',
+                'subjudul' => 'Drop Collection Vol. 2',
+                'warna_tema' => 'Hitam & Cyan',
+                'referensi' => null,
+                'deadline' => $now->copy()->addDays(1)->toDateString(),
+                'catatan' => 'Siapkan versi desktop dan mobile banner.',
+                'harga_final' => 75000,
+                'status' => Order::STATUS_DIKERJAKAN,
+                'tahap' => Order::TAHAP_FINAL_FILE,
+                'link_preview' => 'https://drive.google.com/drive/folders/preview-merch-vortex',
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(5),
+            ],
+
+            // --- 2 REVISI ---
+            [
+                'kode_order' => "ORD-{$ymNow}-012",
+                'client_idx' => 7,
+                'service_name' => 'Poster Esports',
+                'desainer_id' => $ael?->id,
+                'judul' => 'Poster Main Event Uni-League',
+                'subjudul' => 'Grand Finals Jakarta',
+                'warna_tema' => 'Biru Gelap & Neon Cyan',
+                'referensi' => 'https://www.behance.net/',
+                'deadline' => $now->copy()->addDays(2)->toDateString(),
+                'catatan' => 'Headline harus terbaca jelas di feed Instagram.',
+                'harga_final' => 90000,
+                'status' => Order::STATUS_REVISI,
+                'tahap' => Order::TAHAP_FINISHING,
+                'link_preview' => 'https://drive.google.com/drive/folders/preview-unileague',
+                'link_hasil' => null,
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(4),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-013",
+                'client_idx' => 6,
+                'service_name' => 'Logo Esports',
+                'desainer_id' => $farhan?->id,
+                'judul' => 'Logo Maskot Kazu V2',
+                'subjudul' => 'Update Identitas Tim',
+                'warna_tema' => 'Merah Marun & Emas',
+                'referensi' => 'https://dribbble.com/',
+                'deadline' => $now->copy()->addDays(3)->toDateString(),
+                'catatan' => 'Maskot rubah cyber dengan garis vektor tegas.',
+                'harga_final' => 175000,
+                'status' => Order::STATUS_REVISI,
+                'tahap' => Order::TAHAP_SKETSA,
+                'link_preview' => 'https://drive.google.com/drive/folders/preview-kazu-v2',
+                'link_hasil' => null,
+                'dibuat_oleh' => null,
+                'selesai_pada' => null,
+                'created_at' => $now->copy()->subDays(4),
+            ],
+
+            // --- 3 SELESAI (2 dalam 7 hari, 1 lebih dari 7 hari di bulan sebelumnya) ---
+            [
+                'kode_order' => "ORD-{$ymNow}-014",
+                'client_idx' => 2,
+                'service_name' => 'Jersey Design',
+                'desainer_id' => $ael?->id,
+                'judul' => 'Jersey Home Vortex 2026',
+                'subjudul' => 'Official Pro Kit',
+                'warna_tema' => 'Hitam & Biru Cobalt',
+                'referensi' => null,
+                'deadline' => $now->copy()->subDays(2)->toDateString(),
+                'catatan' => 'File vektor AI dan mockup front-back siap naik cetak.',
+                'harga_final' => 120000,
+                'status' => Order::STATUS_SELESAI,
+                'tahap' => Order::TAHAP_FINAL_FILE,
+                'link_preview' => null,
+                'link_hasil' => 'https://drive.google.com/drive/folders/envy-final-014',
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => $now->copy()->subDays(2)->setTime(17, 0),
+                'created_at' => $now->copy()->subDays(6),
+            ],
+            [
+                'kode_order' => "ORD-{$ymNow}-015",
+                'client_idx' => 4,
+                'service_name' => 'Thumbnail Gaming',
+                'desainer_id' => $farhan?->id,
+                'judul' => 'Thumbnail Ace Clutch 1v5',
+                'subjudul' => 'Valorant Best Moments',
+                'warna_tema' => 'Merah & Cyan',
+                'referensi' => null,
+                'deadline' => $now->copy()->subDays(4)->toDateString(),
+                'catatan' => 'Format PNG 1280x720 high-contrast.',
+                'harga_final' => 75000,
+                'status' => Order::STATUS_SELESAI,
+                'tahap' => Order::TAHAP_FINAL_FILE,
+                'link_preview' => null,
+                'link_hasil' => 'https://drive.google.com/drive/folders/envy-final-015',
+                'dibuat_oleh' => null,
+                'selesai_pada' => $now->copy()->subDays(5)->setTime(14, 30),
+                'created_at' => $now->copy()->subDays(7),
+            ],
+            [
+                'kode_order' => "ORD-{$ymPrev}-016",
+                'client_idx' => 5,
+                'service_name' => 'Overlay Streaming',
+                'desainer_id' => $farhan?->id,
+                'judul' => 'Overlay Debut VTuber Chika',
+                'subjudul' => 'Full OBS Animated Kit',
+                'warna_tema' => 'Biru Malam & Lilac',
+                'referensi' => null,
+                'deadline' => $prevMonthDate->copy()->subDays(1)->toDateString(),
+                'catatan' => 'Order bulan lalu, sudah lewat masa garansi 7 hari.',
+                'harga_final' => 275000,
+                'status' => Order::STATUS_SELESAI,
+                'tahap' => Order::TAHAP_FINAL_FILE,
+                'link_preview' => null,
+                'link_hasil' => 'https://drive.google.com/drive/folders/envy-final-016',
+                'dibuat_oleh' => $owner?->id,
+                'selesai_pada' => $prevMonthDate->copy(),
+                'created_at' => $prevMonthDate->copy()->subDays(5),
+            ],
         ];
 
         foreach ($orders as $item) {
             $client = $clients[$item['client_idx'] % $clients->count()];
-            $service = $services[$item['service_idx'] % $services->count()];
+            $service = $services->get($item['service_name']) ?? $services->first();
 
             $order = Order::updateOrCreate(
                 ['kode_order' => $item['kode_order']],
@@ -55,30 +376,22 @@ class OrderSeeder extends Seeder
                     'subjudul' => $item['subjudul'],
                     'warna_tema' => $item['warna_tema'],
                     'referensi' => $item['referensi'],
-                    'deadline' => now()->addDays($item['deadline_days'])->toDateString(),
+                    'deadline' => $item['deadline'],
                     'catatan' => $item['catatan'],
                     'harga_standar' => $service->harga_standar,
                     'harga_final' => $item['harga_final'],
                     'status' => $item['status'],
                     'tahap' => $item['tahap'],
+                    'link_preview' => $item['link_preview'],
                     'link_hasil' => $item['link_hasil'],
                     'dibuat_oleh' => $item['dibuat_oleh'],
                     'selesai_pada' => $item['selesai_pada'],
                 ]
             );
 
-            Pembayaran::firstOrCreate(
-                ['order_id' => $order->id],
-                [
-                    'nominal_diterima' => $order->status === Order::STATUS_MENUNGGU_PEMBAYARAN ? 0 : (float) ($order->harga_final ?? $order->harga_standar ?? 0),
-                    'tanggal_bayar' => $order->status === Order::STATUS_MENUNGGU_PEMBAYARAN ? null : now()->subDays(2)->toDateString(),
-                    'metode' => $order->status === Order::STATUS_MENUNGGU_PEMBAYARAN ? null : 'qris',
-                    'status' => $order->status === Order::STATUS_MENUNGGU_PEMBAYARAN ? 'belum_bayar' : 'lunas',
-                    'is_pengecualian' => false,
-                    'alasan_pengecualian' => null,
-                    'bukti_catatan' => $order->status === Order::STATUS_MENUNGGU_PEMBAYARAN ? null : 'Seeder otomatis',
-                ]
-            );
+            $order->created_at = $item['created_at'];
+            $order->updated_at = $item['selesai_pada'] ?? $item['created_at'];
+            $order->saveQuietly();
         }
     }
 }
