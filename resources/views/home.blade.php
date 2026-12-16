@@ -120,6 +120,19 @@
 
           <!-- Precision 3-Column Portfolio Grid -->
           <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <!-- Tombol Lihat Portofolio Lengkap di Google Drive -->
+          <div class="pt-4 flex justify-center">
+            <a href="https://drive.google.com/drive/folders/1YgqMChj8yuXkbBAGEhDWL80Poz_ItUXM?usp=sharing"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full glass-pill hover:bg-[#1266E3] border border-white/15 hover:border-blue-400/60 text-xs sm:text-sm font-semibold text-white transition shadow-lg hover:shadow-[0_0_24px_rgba(18,102,227,0.45)]">
+              <span>Lihat Portofolio Lengkap di Google Drive</span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" x2="21" y1="14" y2="3"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </section>
       <!-- Scrollable About Us Section (Matching Reference Copy & Grid Style) -->
