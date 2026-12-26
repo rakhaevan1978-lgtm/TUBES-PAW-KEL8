@@ -240,6 +240,7 @@ class DashboardService
         $belumDibacaCount = DB::table('revisi')
             ->join('orders', 'revisi.order_id', '=', 'orders.id')
             ->where('orders.desainer_id', $desainerId)
+            ->where('revisi.keputusan', 'diterima')
             ->whereNull('revisi.dibaca_pada')
             ->count();
 
@@ -257,6 +258,7 @@ class DashboardService
                 'orders.judul'
             )
             ->where('orders.desainer_id', $desainerId)
+            ->where('revisi.keputusan', 'diterima')
             ->orderByRaw('CASE WHEN revisi.dibaca_pada IS NULL THEN 0 ELSE 1 END')
             ->orderByDesc('revisi.created_at')
             ->limit(3)

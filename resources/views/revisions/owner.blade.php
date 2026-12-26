@@ -5,8 +5,8 @@
 @section('content')
 <div class="space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="min-w-0">
             <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">
                 Revisi Klien — Panel Owner
             </h1>
@@ -16,7 +16,7 @@
         </div>
 
         <!-- Filter Keputusan -->
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
             @php
                 $filters = [
                     null => ['label' => 'Semua', 'count' => $counts['semua']],
@@ -28,7 +28,7 @@
             @foreach ($filters as $key => $item)
                 @php $isActive = $keputusan === $key; @endphp
                 <a href="{{ route('owner.revisions', $key ? ['keputusan' => $key] : []) }}"
-                    class="px-4 py-2 rounded-full text-xs font-semibold transition border {{ $isActive ? 'bg-[#1d8ff2] border-blue-400 text-white' : 'glass-pill border-white/15 text-white/70 hover:text-white' }}">
+                    class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition border {{ $isActive ? 'bg-[#1d8ff2] border-blue-400 text-white' : 'glass-pill border-white/15 text-white/70 hover:text-white' }}">
                     {{ $item['label'] }} ({{ $item['count'] }})
                 </a>
             @endforeach

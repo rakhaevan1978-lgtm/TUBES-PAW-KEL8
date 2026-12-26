@@ -55,7 +55,7 @@ class OrderController extends Controller
             'subjudul' => ['nullable', 'string', 'max:255'],
             'warna_tema' => ['required', 'string', 'max:100'],
             'referensi' => ['nullable', 'url', 'max:1000'],
-            'deadline' => ['required', 'date'],
+            'deadline' => ['required', 'date', 'after_or_equal:today'],
             'catatan' => ['required', 'string', 'max:2000'],
             'harga_final' => ['nullable', 'numeric', 'min:0'],
         ];
@@ -72,6 +72,7 @@ class OrderController extends Controller
             'judul.required' => 'Judul brief order wajib diisi.',
             'referensi.url' => 'Referensi harus berupa tautan URL yang valid (misalnya https://...).',
             'deadline.required' => 'Tanggal deadline wajib diisi.',
+            'deadline.after_or_equal' => 'Deadline minimal hari ini atau tanggal setelahnya.',
             'harga_final.numeric' => 'Harga final harus berupa angka.',
             'harga_final.min' => 'Harga final tidak boleh kurang dari 0.',
             'warna_tema.required' => 'Warna tema wajib diisi.',
@@ -210,6 +211,38 @@ class OrderController extends Controller
             'harga_final.min' => 'Harga final tidak boleh negatif.',
         ]);
 
+        $hargaFinalBaru = isset($validated['harga_final']) && $validated['harga_final'] !== ''
+            ? (float) $validated['harga_final']
+            : null;
+
+        if ($order->status === Order::STATUS_SELESAI) {
+            if ((int) $validated['layanan_id'] !== (int) $order->layanan_id) {
+                return back()->withInput()->withErrors([
+                    'layanan_id' => 'Layanan tidak dapat diubah karena order sudah berstatus Selesai.',
+                ]);
+            }
+
+            $hargaFinalLama = $order->harga_final !== null ? (float) $order->harga_final : null;
+            if ($hargaFinalBaru !== $hargaFinalLama) {
+                return back()->withInput()->withErrors([
+                    'harga_final' => 'Harga final tidak dapat diubah karena order sudah berstatus Selesai.',
+                ]);
+            }
+        }
+
+        if ($hargaFinalBaru !== null) {
+            $totalLunas = (float) Pembayaran::where('order_id', $order->id)
+                ->where('status', 'lunas')
+                ->sum('nominal_diterima');
+
+            if ($totalLunas > 0 && $hargaFinalBaru < $totalLunas) {
+                return back()->withInput()->withErrors([
+                    'harga_final' => 'Harga final tidak boleh lebih kecil dari pembayaran yang sudah lunas (Rp '
+                        . number_format($totalLunas, 0, ',', '.') . ').',
+                ]);
+            }
+        }
+
         $order->update([
             'klien_id' => $validated['klien_id'],
             'layanan_id' => $validated['layanan_id'],
@@ -219,9 +252,7 @@ class OrderController extends Controller
             'referensi' => ! empty($validated['referensi']) ? trim($validated['referensi']) : null,
             'deadline' => $validated['deadline'],
             'catatan' => ! empty($validated['catatan']) ? trim($validated['catatan']) : null,
-            'harga_final' => isset($validated['harga_final']) && $validated['harga_final'] !== ''
-                ? $validated['harga_final']
-                : null,
+            'harga_final' => $hargaFinalBaru,
         ]);
 
         return redirect()

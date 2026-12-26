@@ -128,13 +128,12 @@ class PublicTrackController extends Controller
             'dibaca_pada' => null,
         ]);
 
-        $order->update(['status' => 'revisi']);
-
+        // Status order baru berubah ke 'revisi' setelah Owner menyetujui di panel Revisi Owner.
         $order->load(['revisi' => function ($q) {
             $q->orderBy('created_at', 'desc');
         }]);
 
-        session()->flash('success', "Revisi untuk order {$order->kode_order} berhasil dikirim!");
+        session()->flash('success', "Revisi untuk order {$order->kode_order} berhasil dikirim dan menunggu verifikasi Owner.");
 
         return view('public.track', compact('order'));
     }

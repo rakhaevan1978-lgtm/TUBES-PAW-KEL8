@@ -190,5 +190,15 @@
       </div>
     </div>
   </section>
+
+  <!-- Catatan Metodologi Perhitungan -->
+  <section class="rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-3.5 text-xs text-white/55 leading-relaxed">
+    <p class="font-medium text-white/75 mb-1">Catatan perhitungan</p>
+    <ul class="list-disc pl-4 space-y-0.5">
+      <li><span class="text-white/75">Pembayaran masuk</span> dihitung dari transaksi berstatus <span class="text-white/75">lunas</span> berdasarkan <span class="text-white/75">tanggal bayar</span>, sedangkan <span class="text-white/75">jumlah order</span> berdasarkan tanggal order dibuat.</li>
+      <li><span class="text-white/75">Total harga final</span> bernilai Rp 0 untuk order publik yang harga finalnya belum ditetapkan oleh Owner.</li>
+      <li>Tabel <span class="text-white/75">order per desainer</span> hanya menghitung order yang sudah ditugaskan; selisih dengan jumlah order berasal dari order yang belum memiliki desainer.</li>
+    </ul>
+  </section>
 </div>
 @endsection
