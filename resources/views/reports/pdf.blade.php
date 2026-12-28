@@ -307,6 +307,13 @@
     @endif
   </table>
 
+  <div style="margin-top: 16px; padding: 10px 12px; background: #f8fafc; border-left: 2.5px solid #94a3b8; font-size: 10px; color: #475569; line-height: 1.55;">
+    <strong>Catatan perhitungan:</strong>
+    Pembayaran masuk dihitung dari transaksi berstatus <em>lunas</em> berdasarkan tanggal bayar, sedangkan jumlah order berdasarkan tanggal order dibuat.
+    Total harga final bernilai Rp 0 untuk order publik yang harga finalnya belum ditetapkan oleh Owner.
+    Tabel order per desainer hanya menghitung order yang sudah ditugaskan; selisih dengan jumlah order berasal dari order yang belum memiliki desainer.
+  </div>
+
   <div class="doc-footer">
     <span>Envy Studio · Laporan Operasional Internal</span>
     <span>Dicetak {{ $dicetakPada->locale('id')->translatedFormat('d F Y, H:i') }} WIB</span>

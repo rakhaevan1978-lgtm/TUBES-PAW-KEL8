@@ -27,6 +27,13 @@
     @endif
   </div>
 
+  @if($errors->any())
+    <div class="rounded-2xl bg-rose-500/15 border border-rose-400/35 px-4 py-3 text-xs sm:text-sm text-rose-200 flex items-center gap-2.5">
+      <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+      <span>{{ $errors->first() }}</span>
+    </div>
+  @endif
+
   <!-- Ringkasan Tugas Desainer -->
   <div class="glass-card rounded-2xl border border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
     <div class="p-5">
@@ -147,6 +154,14 @@
                 <span class="text-white/45 ml-1">Tidak ada referensi.</span>
               @endif
             </div>
+            @if($order->link_preview)
+              <div>
+                <span class="text-white/55 font-medium">Link Pratinjau Klien:</span>
+                <a href="{{ $order->link_preview }}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline break-all ml-1">
+                  {{ $order->link_preview }}
+                </a>
+              </div>
+            @endif
           </div>
         </div>
 
@@ -174,6 +189,20 @@
                   <option value="{{ $key }}" @selected($order->tahap === $key)>{{ $label }}</option>
                 @endforeach
               </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-white/65 mb-1">Link Pratinjau (Tahap Sketsa / Finishing)</label>
+              <input type="url" name="link_preview" value="{{ $order->link_preview }}" placeholder="https://drive.google.com/... atau tautan gambar"
+                @disabled($order->status === \App\Models\Order::STATUS_SELESAI || $order->tahap === \App\Models\Order::TAHAP_FINAL_FILE)
+                class="{{ $inp }} w-full text-xs disabled:opacity-50 disabled:cursor-not-allowed">
+              <p class="text-[10px] text-white/45 mt-1">
+                @if($order->status === \App\Models\Order::STATUS_SELESAI || $order->tahap === \App\Models\Order::TAHAP_FINAL_FILE)
+                  Tautan pratinjau aktif diisi pada tahap Sketsa dan Finishing.
+                @else
+                  Ditampilkan ke klien di Track Order agar dapat meninjau progres sebelum memberi revisi.
+                @endif
+              </p>
             </div>
 
             <div>

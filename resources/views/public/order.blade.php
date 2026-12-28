@@ -234,6 +234,7 @@
             class="w-full px-4 py-3 rounded-2xl bg-[#050811]/90 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#1d8ff2] transition">{{ old('catatan') }}</textarea>
           @error('catatan') <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p> @enderror
         </div>
+      </div>
 
       <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p class="text-xs text-white/55">

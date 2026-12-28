@@ -51,18 +51,22 @@ class DesainerTaskController extends Controller
                 Order::STATUS_SELESAI,
             ])],
             'tahap' => ['nullable', Rule::in(array_keys(Order::TAHAP_LABELS))],
-            'link_hasil' => ['nullable', 'url', 'max:2048'],
+            'link_preview' => ['nullable', 'url:http,https', 'max:2048'],
+            'link_hasil' => ['nullable', 'url:http,https', 'max:2048'],
         ], [
             'status.required' => 'Status order wajib dipilih.',
             'status.in' => 'Status order tidak valid untuk desainer.',
             'tahap.in' => 'Tahap pengerjaan tidak valid.',
-            'link_hasil.url' => 'Link hasil harus berupa URL yang valid.',
+            'link_preview.url' => 'Link pratinjau harus berupa alamat http atau https yang valid.',
+            'link_preview.max' => 'Link pratinjau maksimal 2048 karakter.',
+            'link_hasil.url' => 'Link hasil harus berupa alamat http atau https yang valid.',
         ]);
 
         $error = $order->applyProgressUpdate(
             $validated['status'],
             $validated['tahap'] ?? null,
-            $request->has('link_hasil') ? (string) ($validated['link_hasil'] ?? '') : null
+            $request->has('link_hasil') ? (string) ($validated['link_hasil'] ?? '') : null,
+            $request->has('link_preview') ? (string) ($validated['link_preview'] ?? '') : null
         );
 
         if ($error !== null) {

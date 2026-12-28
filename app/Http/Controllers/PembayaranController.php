@@ -101,6 +101,28 @@ class PembayaranController extends Controller
 
         $data['is_pengecualian'] = $r->boolean('is_pengecualian');
         if (!$data['is_pengecualian']) $data['alasan_pengecualian'] = null;
+
+        $order = Order::with('layanan')->findOrFail($data['order_id']);
+        $hargaFinal = (float) ($order->harga_final ?? $order->harga_standar ?? $order->layanan?->harga_standar ?? 0);
+        $sudahLunas = (float) Pembayaran::where('order_id', $order->id)
+            ->where('status', 'lunas')
+            ->sum('nominal_diterima');
+        $sisaTagihan = max($hargaFinal - $sudahLunas, 0);
+        $nominal = (float) $data['nominal_diterima'];
+
+        if (!$data['is_pengecualian'] && $nominal <= 0) {
+            return back()->withInput()->withErrors([
+                'nominal_diterima' => 'Nominal pembayaran harus lebih dari Rp 0 untuk pembayaran non-pengecualian.',
+            ]);
+        }
+
+        if ($hargaFinal > 0 && $nominal > $sisaTagihan) {
+            return back()->withInput()->withErrors([
+                'nominal_diterima' => 'Nominal pembayaran melebihi sisa tagihan order (Rp '
+                    . number_format($sisaTagihan, 0, ',', '.') . ').',
+            ]);
+        }
+
         $data['status'] = $data['is_pengecualian'] ? 'belum_bayar' : 'menunggu_verifikasi';
 
         $p = DB::transaction(function () use ($data) {
@@ -132,16 +154,63 @@ class PembayaranController extends Controller
             'keputusan.required' => 'Pilih keputusan verifikasi.',
         ]);
 
-        DB::transaction(function () use ($r, $pembayaran) {
+        $pesanStatus = 'ditahan.';
+
+        DB::transaction(function () use ($r, $pembayaran, &$pesanStatus) {
             $pembayaran->update([
                 'status' => $r->keputusan,
                 'diverifikasi_oleh' => auth()->id(),
                 'diverifikasi_pada' => now(),
             ]);
-            if ($r->keputusan === 'lunas') $this->keAntrian($pembayaran);
+
+            if ($r->keputusan === 'lunas') {
+                $totalLunas = (float) Pembayaran::where('order_id', $pembayaran->order_id)
+                    ->where('status', 'lunas')
+                    ->sum('nominal_diterima');
+                $hargaFinal = $pembayaran->harga_final;
+
+                if ($pembayaran->is_pengecualian || $hargaFinal <= 0 || $totalLunas >= $hargaFinal) {
+                    $this->keAntrian($pembayaran);
+                    $pesanStatus = 'lunas. Order siap masuk antrian.';
+                } else {
+                    $sisa = number_format(max($hargaFinal - $totalLunas, 0), 0, ',', '.');
+                    $pesanStatus = "lunas (pembayaran sebagian). Order belum masuk antrian karena masih ada sisa tagihan Rp {$sisa}.";
+                }
+            }
         });
 
-        return back()->with('success', 'Pembayaran ditandai ' . ($r->keputusan === 'lunas' ? 'lunas.' : 'ditahan.'));
+        return back()->with('success', 'Pembayaran ditandai ' . $pesanStatus);
+    }
+
+    // Hapus catatan pembayaran (hanya Owner, lewat middleware role pada route)
+    public function destroy(Pembayaran $pembayaran)
+    {
+        $order = $pembayaran->order;
+        $kode = $pembayaran->kode_order ?? ('#' . $pembayaran->order_id);
+
+        // Pembayaran "sah" = lunas atau pengecualian; itulah dasar order boleh masuk antrian
+        $sah = $pembayaran->status === 'lunas' || $pembayaran->is_pengecualian;
+        $sahLain = Pembayaran::where('order_id', $pembayaran->order_id)
+            ->where('id', '!=', $pembayaran->id)
+            ->where(fn ($q) => $q->where('status', 'lunas')->orWhere('is_pengecualian', true))
+            ->exists();
+
+        // Order yang sudah dikerjakan tidak boleh kehilangan dasar pembayarannya
+        if ($sah && ! $sahLain && $order
+            && ! in_array($order->status, [Pembayaran::ORDER_MENUNGGU_BAYAR, Pembayaran::ORDER_ANTRIAN], true)) {
+            return back()->with('error', "Pembayaran order {$kode} tidak bisa dihapus karena order sudah berstatus "
+                . str_replace('_', ' ', $order->status) . '.');
+        }
+
+        DB::transaction(function () use ($pembayaran, $order, $sah, $sahLain) {
+            $pembayaran->delete();
+            // Jika yang dihapus satu-satunya dasar pembayaran, order kembali menunggu pembayaran
+            if ($sah && ! $sahLain && $order && $order->status === Pembayaran::ORDER_ANTRIAN) {
+                $order->update(['status' => Pembayaran::ORDER_MENUNGGU_BAYAR]);
+            }
+        });
+
+        return redirect()->route('payments.index')->with('success', "Pembayaran order {$kode} berhasil dihapus.");
     }
 
     public function rekap(Request $r)

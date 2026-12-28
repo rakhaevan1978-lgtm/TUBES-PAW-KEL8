@@ -93,6 +93,16 @@
           <p class="text-sm text-white/85 whitespace-pre-line leading-relaxed">{{ $order->catatan ?: 'Tidak ada catatan tambahan.' }}</p>
         </div>
 
+        @if($order->link_preview)
+          <div class="rounded-2xl bg-sky-500/10 border border-sky-400/30 p-4 space-y-1.5">
+            <div class="text-xs text-sky-300 font-semibold">Tautan Pratinjau Progres Desain</div>
+            <a href="{{ $order->link_preview }}" target="_blank" rel="noopener noreferrer" class="text-sm text-sky-200 hover:underline break-all inline-flex items-center gap-1.5">
+              <span>{{ $order->link_preview }}</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+            </a>
+          </div>
+        @endif
+
         @if($order->link_hasil)
           <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-4 space-y-1.5">
             <div class="text-xs text-emerald-300 font-semibold">Tautan Hasil Desain</div>

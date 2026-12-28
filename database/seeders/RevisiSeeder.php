@@ -4,71 +4,81 @@ namespace Database\Seeders;
 
 use App\Models\Order;
 use App\Models\Revisi;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class RevisiSeeder extends Seeder
 {
     public function run(): void
     {
-        $orders = Order::whereIn('status', ['dikerjakan', 'revisi', 'selesai'])->get();
-
-        if ($orders->isEmpty()) {
-            $orders = Order::all();
-        }
+        $orders = Order::whereIn('status', [
+            Order::STATUS_DIKERJAKAN,
+            Order::STATUS_REVISI,
+            Order::STATUS_SELESAI,
+        ])->orderBy('id')->get();
 
         if ($orders->isEmpty()) {
             return;
         }
 
-        $tahapValid = ['sketsa', 'finishing', 'final_file'];
+        $orderMenunggu = $orders->firstWhere('status', Order::STATUS_REVISI) ?? $orders[0];
+        $orderDiterima = $orders->where('status', Order::STATUS_REVISI)->values()->get(1) ?? $orders[1] ?? $orders[0];
+        $orderDitolak = $orders->firstWhere('status', Order::STATUS_DIKERJAKAN) ?? $orders[2] ?? $orders[0];
+        $orderDibaca = $orders->firstWhere('status', Order::STATUS_SELESAI) ?? $orders[3] ?? $orders[0];
 
-        $order1 = $orders[0];
-        $order2 = $orders[1] ?? $orders[0];
-        $order3 = $orders[2] ?? $orders[0];
-        $order4 = $orders[3] ?? $orders[0];
+        $now = Carbon::now('Asia/Jakarta');
 
-        // 1. Belum dibaca (dibaca_pada = null) & keputusan = menunggu
-        Revisi::create([
-            'order_id' => $order1->id,
-            'isi_revisi' => 'Mohon ukuran font judul diperbesar sedikit agar lebih terbaca dari jarak jauh.',
-            'tahap_saat_ini' => in_array($order1->tahap, $tahapValid, true) ? $order1->tahap : 'sketsa',
-            'jenis' => null,
-            'keputusan' => 'menunggu',
-            'catatan_owner' => null,
-            'dibaca_pada' => null,
-        ]);
+        $daftarRevisi = [
+            // 1. Belum dibaca (dibaca_pada = null) & keputusan = menunggu
+            [
+                'order_id' => $orderMenunggu->id,
+                'isi_revisi' => 'Mohon ukuran font headline diperbesar sedikit dan kontras warna neonnya dinaikkan agar terbaca di feed Instagram.',
+                'tahap_saat_ini' => $orderMenunggu->tahap ?? Order::TAHAP_FINISHING,
+                'jenis' => null,
+                'keputusan' => 'menunggu',
+                'catatan_owner' => null,
+                'dibaca_pada' => null,
+            ],
+            // 2. Belum dibaca (dibaca_pada = null) & keputusan = diterima
+            [
+                'order_id' => $orderDiterima->id,
+                'isi_revisi' => 'Tolong geser posisi maskot ke sebelah kanan sedikit agar tidak tertutup teks utama.',
+                'tahap_saat_ini' => $orderDiterima->tahap ?? Order::TAHAP_SKETSA,
+                'jenis' => 'kecil',
+                'keputusan' => 'diterima',
+                'catatan_owner' => 'Revisi minor disetujui, silakan langsung disesuaikan.',
+                'dibaca_pada' => null,
+            ],
+            // 3. Sudah dibaca (dibaca_pada terisi) & keputusan = ditolak
+            [
+                'order_id' => $orderDitolak->id,
+                'isi_revisi' => 'Apakah bisa ganti seluruh konsepnya menjadi tema pastel retro minimalis dari awal?',
+                'tahap_saat_ini' => $orderDitolak->tahap ?? Order::TAHAP_FINISHING,
+                'jenis' => 'perubahan_konsep',
+                'keputusan' => 'ditolak',
+                'catatan_owner' => 'Perubahan konsep menyeluruh di tahap finishing tidak termasuk paket revisi minor.',
+                'dibaca_pada' => $now->copy()->subHours(4),
+            ],
+            // 4. Sudah dibaca (dibaca_pada terisi) & keputusan = diterima
+            [
+                'order_id' => $orderDibaca->id,
+                'isi_revisi' => 'Bisa minta tambahan ekspor PNG dengan background transparan di folder Drive?',
+                'tahap_saat_ini' => $orderDibaca->tahap ?? Order::TAHAP_FINAL_FILE,
+                'jenis' => 'kecil',
+                'keputusan' => 'diterima',
+                'catatan_owner' => 'Penyesuaian minor sudah selesai dikerjakan dan diunggah ulang.',
+                'dibaca_pada' => $now->copy()->subDays(2),
+            ],
+        ];
 
-        // 2. Belum dibaca (dibaca_pada = null) & keputusan = diterima
-        Revisi::create([
-            'order_id' => $order2->id,
-            'isi_revisi' => 'Tolong sesuaikan warna aksen tombol menjadi biru tua sesuai palet brand kami.',
-            'tahap_saat_ini' => in_array($order2->tahap, $tahapValid, true) ? $order2->tahap : 'finishing',
-            'jenis' => 'kecil',
-            'keputusan' => 'diterima',
-            'catatan_owner' => 'Revisi minor disetujui, silakan langsung disesuaikan.',
-            'dibaca_pada' => null,
-        ]);
-
-        // 3. Sudah dibaca (dibaca_pada terisi) & keputusan = ditolak
-        Revisi::create([
-            'order_id' => $order3->id,
-            'isi_revisi' => 'Saya ingin mengganti seluruh tema desain menjadi konsep minimalis hitam putih dari awal.',
-            'tahap_saat_ini' => in_array($order3->tahap, $tahapValid, true) ? $order3->tahap : 'final_file',
-            'jenis' => 'perubahan_konsep',
-            'keputusan' => 'ditolak',
-            'catatan_owner' => 'Perubahan konsep menyeluruh di tahap final tidak termasuk paket revisi.',
-            'dibaca_pada' => now()->subHours(3),
-        ]);
-
-        // 4. Tambahan data ke-4 (menunggu & belum dibaca)
-        Revisi::create([
-            'order_id' => $order4->id,
-            'isi_revisi' => 'Pada bagian footer mohon tambahkan username Instagram resmi toko kami.',
-            'tahap_saat_ini' => in_array($order4->tahap, $tahapValid, true) ? $order4->tahap : 'finishing',
-            'jenis' => null,
-            'keputusan' => 'menunggu',
-            'catatan_owner' => null,
-            'dibaca_pada' => null,
-        ]);
+        foreach ($daftarRevisi as $revisi) {
+            Revisi::updateOrCreate(
+                [
+                    'order_id' => $revisi['order_id'],
+                    'keputusan' => $revisi['keputusan'],
+                ],
+                $revisi
+            );
+        }
     }
 }

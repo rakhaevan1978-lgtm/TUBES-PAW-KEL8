@@ -114,8 +114,8 @@ body { font-family: 'Space Grotesk', system-ui, sans-serif; }
     @endphp
 
     <!-- Workspace Top Bar -->
-    <header class="w-full max-w-[1380px] mx-auto px-5 sm:px-10 pt-6 pb-4 flex flex-col lg:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
+    <header class="w-full max-w-[1380px] mx-auto px-5 sm:px-8 pt-6 pb-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 shrink-0">
         <a href="{{ route('home') }}" class="flex items-center gap-2 group" title="Kembali ke Beranda Publik">
           <img src="{{ asset('images/envy-logo-full.png') }}" alt="Envy Studio" class="h-7 w-auto object-contain" />
         </a>
@@ -124,6 +124,7 @@ body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         </span>
       </div>
 
+      <!-- Role-Aware Workspace Nav Pills -->
       <nav class="glass-pill rounded-full p-1 flex flex-wrap lg:flex-nowrap items-center justify-center gap-0.5 text-xs xl:text-[13px] max-w-full overflow-x-auto no-scrollbar">
         @if($isOwner)
           <a href="{{ route('dashboard.owner') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('dashboard.owner') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
@@ -142,15 +143,15 @@ body { font-family: 'Space Grotesk', system-ui, sans-serif; }
       </nav>
 
       <!-- User Info & Logout -->
-      <div class="flex items-center gap-2.5 text-xs">
-        <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-full glass-pill text-white/80 hover:text-white transition">Beranda</a>
-        <div class="hidden sm:block text-right">
+      <div class="flex items-center gap-2.5 text-xs shrink-0">
+        <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-full glass-pill text-white/80 hover:text-white transition whitespace-nowrap">Beranda</a>
+        <div class="hidden xl:block text-right">
           <div class="font-medium text-white leading-tight">{{ $user->name }}</div>
           <div class="text-[11px] text-white/55">{{ $user->email }}</div>
         </div>
         <form method="POST" action="{{ route('logout') }}">
           @csrf
-          <button type="submit" class="px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 transition font-medium">
+          <button type="submit" class="px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 transition font-medium whitespace-nowrap">
             Logout
           </button>
         </form>

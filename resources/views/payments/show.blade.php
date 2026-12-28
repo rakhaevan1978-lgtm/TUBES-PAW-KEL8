@@ -78,6 +78,13 @@
         </form>
         <p class="text-[11px] text-white/45 leading-relaxed">Setelah Lunas, status order otomatis pindah ke Antrian.</p>
       @endif
+
+      <form method="POST" action="{{ route('payments.destroy', $p) }}" class="pt-3 border-t border-white/10"
+            onsubmit="return confirm('Hapus pembayaran {{ $p->kode_order ?? '#'.$p->order_id }} sebesar Rp {{ number_format($p->nominal_diterima, 0, ',', '.') }}? Tindakan ini tidak bisa dibatalkan.')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="w-full px-4 py-2.5 rounded-full bg-transparent border border-rose-400/40 text-rose-300 hover:bg-rose-500/20 text-sm font-semibold transition">Hapus Pembayaran</button>
+      </form>
     </section>
   </div>
 

@@ -163,14 +163,67 @@
                 </div>
             </div>
 
-            <!-- Link Hasil Desain (KF-16: aktif 7 hari sejak selesai) -->
+            <!-- Pratinjau Desain Terbaru & Link Hasil Desain -->
             @php
                 $batasAksesHasil = $order->selesai_pada?->copy()->addDays(7);
                 $bisaAksesHasil = $order->link_hasil
                     && $order->status === 'selesai'
                     && $batasAksesHasil
                     && $batasAksesHasil->isFuture();
+
+                $sedangBerjalan = in_array($order->status, ['dikerjakan', 'revisi'], true);
+                $tautanPratinjau = $order->link_preview
+                    ?: ($order->tahap === 'final_file' ? $order->link_hasil : null);
+                $isGambarPratinjau = $tautanPratinjau
+                    && preg_match('/\.(png|jpe?g|webp|gif)(\?.*)?$/i', $tautanPratinjau);
+                $adaPratinjau = !empty($tautanPratinjau);
+                $dalamMasaGaransi = $order->status === 'selesai'
+                    && $batasAksesHasil
+                    && $batasAksesHasil->isFuture();
+                $bisaKirimRevisi = (
+                    $sedangBerjalan
+                    && in_array($order->tahap, ['sketsa', 'finishing', 'final_file'], true)
+                    && $adaPratinjau
+                ) || $dalamMasaGaransi;
             @endphp
+
+            @if ($sedangBerjalan)
+                @if ($adaPratinjau)
+                    <div class="rounded-2xl bg-[#1d8ff2]/10 border border-[#1d8ff2]/35 p-4 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-[#1d8ff2]/20 text-sky-300 flex items-center justify-center shrink-0">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Pratinjau Desain Terbaru</div>
+                                    <div class="text-[11px] text-white/65">
+                                        Pratinjau untuk tahap <span class="text-white font-medium">{{ ucfirst(str_replace('_', ' ', $order->tahap ?? 'pengerjaan')) }}</span>. Silakan periksa sebelum mengirim revisi.
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{{ $tautanPratinjau }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#1d8ff2] hover:bg-[#167bd4] text-white text-xs font-semibold transition shrink-0">
+                                <span>Lihat Pratinjau</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+
+                        @if ($isGambarPratinjau)
+                            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#050811]/70 p-2">
+                                <img src="{{ $tautanPratinjau }}" alt="Pratinjau desain {{ $order->kode_order }}"
+                                    onerror="this.parentElement.style.display='none'"
+                                    class="max-h-72 w-auto mx-auto rounded-lg object-contain" />
+                            </div>
+                        @endif
+                    </div>
+                @else
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 flex items-center gap-3 text-xs text-white/65">
+                        <i data-lucide="hourglass" class="w-4 h-4 text-sky-300 shrink-0"></i>
+                        <span>Desainer sedang menyiapkan pratinjau desain. Tautan pratinjau akan muncul di sini setelah diunggah oleh desainer.</span>
+                    </div>
+                @endif
+            @endif
 
             @if ($bisaAksesHasil)
                 <div class="rounded-2xl bg-[#1d8ff2]/10 border border-[#1d8ff2]/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -179,7 +232,7 @@
                             <i data-lucide="folder-check" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <div class="text-xs font-semibold text-white">Hasil / Preview Desain Tersedia</div>
+                            <div class="text-xs font-semibold text-white">Hasil Desain Tersedia</div>
                             <div class="text-[11px] text-white/60">
                                 Tautan dapat diakses hingga {{ $batasAksesHasil->locale('id')->translatedFormat('d M Y, H:i') }} WIB (garansi revisi 7 hari).
                             </div>
@@ -199,7 +252,7 @@
         </div>
 
         <!-- Form Pengajuan Revisi Klien (KF-13) -->
-        @if (in_array($order->tahap, ['sketsa', 'finishing', 'final_file'], true))
+        @if ($bisaKirimRevisi)
             <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 space-y-5">
                 <div>
                     <div class="text-xs tracking-normal font-medium">Ajukan Revisi</div>
@@ -233,6 +286,11 @@
                         </button>
                     </div>
                 </form>
+            </div>
+        @elseif ($sedangBerjalan)
+            <div class="glass-card rounded-3xl p-6 border border-white/15 flex items-center gap-3 text-xs sm:text-sm text-white/70">
+                <i data-lucide="lock" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                <span>Form pengajuan revisi akan aktif setelah desainer menambahkan tautan pratinjau desain.</span>
             </div>
         @endif
 
