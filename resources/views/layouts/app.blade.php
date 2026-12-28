@@ -124,21 +124,20 @@ body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         </span>
       </div>
 
-      <!-- Role-Aware Workspace Nav Pills -->
-      <nav class="glass-pill rounded-full p-1 flex flex-wrap items-center justify-center gap-0.5 text-xs sm:text-[13px]">
+      <nav class="glass-pill rounded-full p-1 flex flex-wrap lg:flex-nowrap items-center justify-center gap-0.5 text-xs xl:text-[13px] max-w-full overflow-x-auto no-scrollbar">
         @if($isOwner)
-          <a href="{{ route('dashboard.owner') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('dashboard.owner') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
-          <a href="{{ route('orders.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('orders.*', 'clients.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Data Order</a>
-          <a href="{{ route('services.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('services.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Layanan</a>
-          <a href="{{ route('assignments.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('assignments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Penugasan</a>
-          <a href="{{ route('payments.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('payments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Pembayaran</a>
-          <a href="{{ route('owner.revisions') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('owner.revisions') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Revisi Klien</a>
-          <a href="{{ route('reports.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('reports.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Laporan</a>
-          <a href="{{ route('users.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('users.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Pengguna</a>
+          <a href="{{ route('dashboard.owner') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('dashboard.owner') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
+          <a href="{{ route('orders.index') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('orders.*', 'clients.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Order</a>
+          <a href="{{ route('services.index') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('services.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Layanan</a>
+          <a href="{{ route('assignments.index') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('assignments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Penugasan</a>
+          <a href="{{ route('payments.index') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('payments.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Pembayaran</a>
+          <a href="{{ route('owner.revisions') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('owner.revisions') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Revisi</a>
+          <a href="{{ route('reports.index') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('reports.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Laporan</a>
+          <a href="{{ route('users.index') }}" class="px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('users.*') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Pengguna</a>
         @else
-          <a href="{{ route('dashboard.desainer') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('dashboard.desainer') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
-          <a href="{{ route('desainer.tasks') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('desainer.tasks') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Tugas Saya</a>
-          <a href="{{ route('desainer.revisions') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('desainer.revisions') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Revisi Klien</a>
+          <a href="{{ route('dashboard.desainer') }}" class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('dashboard.desainer') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Dashboard</a>
+          <a href="{{ route('desainer.tasks') }}" class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('desainer.tasks') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Tugas Saya</a>
+          <a href="{{ route('desainer.revisions') }}" class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ request()->routeIs('desainer.revisions') ? 'bg-white/15 text-white font-medium' : 'text-white/75 hover:text-white' }}">Revisi Klien</a>
         @endif
       </nav>
 

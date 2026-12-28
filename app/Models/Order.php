@@ -47,7 +47,7 @@ class Order extends Model
         '' => [self::TAHAP_SKETSA],
         self::TAHAP_SKETSA => [self::TAHAP_FINISHING],
         self::TAHAP_FINISHING => [self::TAHAP_FINAL_FILE],
-        self::TAHAP_FINAL_FILE => [self::TAHAP_SKETSA, self::TAHAP_FINISHING],
+        self::TAHAP_FINAL_FILE => [],
     ];
 
     protected $fillable = [
@@ -66,6 +66,7 @@ class Order extends Model
         'status',
         'tahap',
         'link_hasil',
+        'link_preview',
         'dibuat_oleh',
         'selesai_pada',
     ];
@@ -115,22 +116,17 @@ class Order extends Model
             return true;
         }
 
-        $effectiveStatus = $targetStatus ?? $this->status;
-        if ($effectiveStatus === self::STATUS_REVISI && array_key_exists($newTahap, self::TAHAP_LABELS)) {
-            return true;
-        }
-
         $current = $this->tahap ?? '';
 
         return in_array($newTahap, self::ALLOWED_TAHAP_TRANSITIONS[$current] ?? [], true);
     }
 
     /**
-     * Validate and apply status/tahap/link_hasil transition rules.
+     * Validate and apply status/tahap/link_hasil/link_preview transition rules.
      *
      * @return string|null Error message when transition is invalid, or null on success.
      */
-    public function applyProgressUpdate(string $newStatus, ?string $newTahap, ?string $linkHasil = null): ?string
+    public function applyProgressUpdate(string $newStatus, ?string $newTahap, ?string $linkHasil = null, ?string $linkPreview = null): ?string
     {
         $normalizedTahap = $newTahap !== '' ? $newTahap : null;
 
@@ -153,7 +149,7 @@ class Order extends Model
             $fromTahap = self::TAHAP_LABELS[$this->tahap] ?? 'Belum dimulai';
             $toTahap = self::TAHAP_LABELS[$normalizedTahap] ?? $normalizedTahap;
 
-            return "Perpindahan tahap dari {$fromTahap} ke {$toTahap} harus dilakukan secara berurutan.";
+            return "Perpindahan tahap dari {$fromTahap} ke {$toTahap} tidak diizinkan (tahap tidak boleh mundur atau meloncat).";
         }
 
         $finalTahap = $normalizedTahap ?? $this->tahap;
@@ -183,6 +179,11 @@ class Order extends Model
 
         if ($linkHasil !== null) {
             $payload['link_hasil'] = $finalLinkHasil !== '' ? $finalLinkHasil : null;
+        }
+
+        if ($linkPreview !== null) {
+            $finalLinkPreview = trim($linkPreview);
+            $payload['link_preview'] = $finalLinkPreview !== '' ? $finalLinkPreview : null;
         }
 
         $this->update($payload);
