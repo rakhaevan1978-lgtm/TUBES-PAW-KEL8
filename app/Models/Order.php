@@ -29,6 +29,8 @@ class Order extends Model
     public const TAHAP_FINISHING = 'finishing';
     public const TAHAP_FINAL_FILE = 'final_file';
 
+    public const MAX_REVISI_PER_TAHAP = 3;
+
     public const TAHAP_LABELS = [
         self::TAHAP_SKETSA => 'Sketsa',
         self::TAHAP_FINISHING => 'Finishing',
@@ -254,6 +256,37 @@ class Order extends Model
     public function revisi(): HasMany
     {
         return $this->hasMany(Revisi::class, 'order_id');
+    }
+
+    public function ulasan(): HasOne
+    {
+        return $this->hasOne(Ulasan::class, 'order_id');
+    }
+
+    public function jumlahRevisiPadaTahap(?string $tahap = null): int
+    {
+        $target = $tahap ?? $this->tahap;
+
+        if (! $target) {
+            return 0;
+        }
+
+        if ($this->relationLoaded('revisi')) {
+            return $this->revisi
+                ->where('tahap_saat_ini', $target)
+                ->where('keputusan', '!=', 'ditolak')
+                ->count();
+        }
+
+        return $this->revisi()
+            ->where('tahap_saat_ini', $target)
+            ->where('keputusan', '!=', 'ditolak')
+            ->count();
+    }
+
+    public function sisaRevisiPadaTahap(?string $tahap = null): int
+    {
+        return max(0, self::MAX_REVISI_PER_TAHAP - $this->jumlahRevisiPadaTahap($tahap));
     }
 
     public static function generateKodeOrder(): string
