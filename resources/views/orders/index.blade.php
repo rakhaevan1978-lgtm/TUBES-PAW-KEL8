@@ -50,7 +50,6 @@
         <div class="text-2xl sm:text-3xl font-semibold text-emerald-300 mt-1.5 tabular-nums">{{ $summary['selesai'] }}</div>
       </div>
     </div>
-  </div>
 
   <!-- Filter & Pencarian -->
   <form method="GET" action="{{ route('orders.index') }}" class="glass-card rounded-2xl p-4 border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -99,10 +98,10 @@
         <tbody class="divide-y divide-white/10">
           @forelse($orders as $order)
             <tr class="hover:bg-white/[0.03] transition">
-              <td class="px-5 py-4 align-top">
-                <a href="{{ route('orders.show', $order) }}" class="font-mono font-semibold text-sky-300 hover:underline">{{ $order->kode_order }}</a>
-                <div class="text-[11px] text-white/45 mt-0.5">{{ $order->dibuat_oleh ? 'Manual Owner' : 'Form Publik' }}</div>
-              </td>
+              <td class="px-5 py-4 align-top whitespace-nowrap">
+              <a href="{{ route('orders.show', $order) }}" class="font-mono font-semibold text-sky-300 hover:underline">{{ $order->kode_order }}</a>
+              <div class="text-[11px] text-white/45 mt-0.5">{{ $order->dibuat_oleh ? 'Manual Owner' : 'Form Publik' }}</div>
+            </td>
               <td class="px-5 py-4 align-top">
                 <a href="{{ route('clients.show', $order->klien_id) }}" class="font-medium text-white hover:text-sky-300 transition">{{ $order->klien?->nama ?? '—' }}</a>
                 <div class="text-xs text-white/55 font-mono">{{ $order->klien?->nomor_whatsapp }}</div>
@@ -128,8 +127,8 @@
                   <div class="text-[11px] text-rose-400">Terlambat</div>
                 @endif
               </td>
-              <td class="px-5 py-4 align-top">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium border {{ $statusBadge[$order->status] ?? 'bg-white/10 text-white/75 border-white/20' }}">
+              <td class="px-5 py-4 align-top whitespace-nowrap">
+                <span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium border {{ $statusBadge[$order->status] ?? 'bg-white/10 text-white/75 border-white/20' }}">
                   {{ \App\Models\Order::STATUS_LABELS[$order->status] ?? $order->status }}
                 </span>
                 @if($order->tahap)
