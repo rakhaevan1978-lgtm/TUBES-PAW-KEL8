@@ -99,9 +99,9 @@
           @forelse($orders as $order)
             <tr class="hover:bg-white/[0.03] transition">
               <td class="px-5 py-4 align-top whitespace-nowrap">
-              <a href="{{ route('orders.show', $order) }}" class="font-mono font-semibold text-sky-300 hover:underline">{{ $order->kode_order }}</a>
-              <div class="text-[11px] text-white/45 mt-0.5">{{ $order->dibuat_oleh ? 'Manual Owner' : 'Form Publik' }}</div>
-            </td>
+                <a href="{{ route('orders.show', $order) }}" class="font-mono font-semibold text-sky-300 hover:underline">{{ $order->kode_order }}</a>
+                <div class="text-[11px] text-white/45 mt-0.5">{{ $order->dibuat_oleh ? 'Manual Owner' : 'Form Publik' }}</div>
+              </td>
               <td class="px-5 py-4 align-top">
                 <a href="{{ route('clients.show', $order->klien_id) }}" class="font-medium text-white hover:text-sky-300 transition">{{ $order->klien?->nama ?? '—' }}</a>
                 <div class="text-xs text-white/55 font-mono">{{ $order->klien?->nomor_whatsapp }}</div>

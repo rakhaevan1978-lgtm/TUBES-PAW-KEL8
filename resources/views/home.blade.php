@@ -415,8 +415,9 @@
     window.location.href = "{{ auth()->check() ? (auth()->user()->isOwner() ? route('dashboard.owner') : route('dashboard.desainer')) : route('login') }}";
   });
 
-  // General Client Testimonials Slider
-  const TESTIMONIALS = [
+  // General Client Testimonials Slider (Auto-update dari ulasan klien + testimoni bawaan)
+  const CLIENT_REVIEWS = @json($clientReviews ?? []);
+  const DEFAULT_TESTIMONIALS = [
     {
       initials: "LH",
       quote: "Punya identitas visual yang unik sekarang jadi lebih mudah berkat tim Envy Studio. Recommended banget buat yang mau serius di esports!",
@@ -443,6 +444,17 @@
     }
   ];
 
+  const TESTIMONIALS = [...CLIENT_REVIEWS, ...DEFAULT_TESTIMONIALS];
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   let activeTestiIdx = 0;
 
   function renderTestimonials() {
@@ -450,9 +462,9 @@
     const trackEl = $('testi-track');
     if (!avatarsEl || !trackEl) return;
 
-    avatarsEl.innerHTML = TESTIMONIALS.map((t) => `
+    avatarsEl.innerHTML = TESTIMONIALS.slice(0, 6).map((t) => `
       <div class="w-9 h-9 rounded-full border-2 border-[#03060f] bg-gradient-to-br ${t.accent} shadow-md flex items-center justify-center text-[11px] font-medium tracking-normal text-white">
-        ${t.initials}
+        ${escapeHtml(t.initials)}
       </div>
     `).join('');
 
@@ -461,18 +473,18 @@
         <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
           <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-gradient-to-br ${t.accent} flex items-center justify-center shadow-inner">
             <div class="absolute inset-0 bg-[#04091a]/35"></div>
-            <span class="relative z-10 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">${t.initials}</span>
+            <span class="relative z-10 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">${escapeHtml(t.initials)}</span>
             <div class="testi-fluted-half absolute inset-y-0 right-0 w-1/2 pointer-events-none border-l border-white/20"></div>
           </div>
-          <p class="text-sm sm:text-[15px] leading-relaxed text-white/85 pt-1">&ldquo;${t.quote}&rdquo;</p>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-white/85 pt-1">&ldquo;${escapeHtml(t.quote)}&rdquo;</p>
         </div>
         <div class="flex items-end justify-between gap-4 pt-1">
           <div>
-            <div class="text-sm sm:text-base font-semibold text-white tracking-wide">${t.client}</div>
-            <div class="text-xs tracking-normal text-white/75 mt-0.5">${t.role}</div>
+            <div class="text-sm sm:text-base font-semibold text-white tracking-wide">${escapeHtml(t.client)}</div>
+            <div class="text-xs tracking-normal text-white/75 mt-0.5">${escapeHtml(t.role)}</div>
           </div>
           <span class="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-xs font-semibold text-white">
-            ${t.rating}<span class="text-[11px]">★</span>
+            ${escapeHtml(t.rating)}<span class="text-[11px]">★</span>
           </span>
         </div>
       </article>
